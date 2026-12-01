@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUNDYLYQ LAB — Бірыңғай платформа</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lang-switch button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .stage-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #062033;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-success {
+      background: var(--accent-2);
+      color: #052e16;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .video-box {
+      margin-top: 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin: 12px 0;
+      background: #000;
+    }
+
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>QUNDYLYQ LAB</h1>
+        <p id="subtitle">Төрт кезеңнің нәтижелері автоматты түрде жеке кабинетте сақталады.</p>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-kk" class="active" onclick="setLang('kk')">ҚАЗ</button>
+        <button id="btn-ru" onclick="setLang('ru')">РУС</button>
+      </div>
+    </div>
+
+    <div class="stages">
+      <button id="st-1" class="stage-btn active" onclick="selectStage(1)"></button>
+      <button id="st-2" class="stage-btn" onclick="selectStage(2)"></button>
+      <button id="st-3" class="stage-btn" onclick="selectStage(3)"></button>
+      <button id="st-4" class="stage-btn" onclick="selectStage(4)"></button>
+    </div>
+
+    <div class="panel">
+      <h2 id="stageTitle" style="margin-top:0;"></h2>
+      <p id="stageDesc" style="color:var(--muted);"></p>
+
+      <div id="stage1Block">
+        <h3 style="margin-bottom:6px;">🎬 <span id="videoCardTitle"></span></h3>
+        <p id="videoCardDesc" style="color:var(--muted); margin-top:0;"></p>
+        <button id="openVideoBtn" class="btn" onclick="openVideoLesson()"></button>
+
+        <div id="videoPlayerBox" class="video-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong id="lessonHeading"></strong>
+            <button id="closeVideoBtn" class="btn btn-ghost" style="margin:0;" onclick="closeVideoLesson()"></button>
+          </div>
+
+          <div class="video-frame-wrap">
+            <iframe
+              id="ytIframe"
+              src=""
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <p id="lessonNotes" style="margin:8px 0 12px;"></p>
+          <button id="completeLessonBtn" class="btn btn-success" onclick="completeLesson()"></button>
+          <div id="lessonStatus" class="status-badge" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Замени ID видео на свои с YouTube (из ссылки watch?v=ID)
+    const VIDEO_IDS = {
+      kk: "dQw4w9WgXcQ",
+      ru: "dQw4w9WgXcQ"
+    };
+
+    const I18N = {
+      kk: {
+        subtitle: "Төрт кезеңнің нәтижелері автоматты түрде жеке кабинетте сақталады.",
+        stages: [
+          "I кезең — БІЛІМ",
+          "II кезең — ТӘЖІРИБЕ",
+          "III кезең — ӘРЕКЕТ",
+          "IV кезең — НӘТИЖЕНІ ТАЛДАУ"
+        ],
+        details: [
+          {
+            title: "I кезең — БІЛІМ (Теориялық материалдар және бастапқы диагностика)",
+            desc: "Мақсаты: білім алушының алты құндылық туралы түсінігін қалыптастыру."
+          },
+          {
+            title: "II кезең — ТӘЖІРИБЕ",
+            desc: "Практикалық тапсырмалар мен кейстер арқылы құндылықтарды қолдану."
+          },
+          {
+            title: "III кезең — ӘРЕКЕТ",
+            desc: "Нақты жоба немесе әлеуметтік-оқу әрекетін орындау және портфолиоға жүктеу."
+          },
+          {
+            title: "IV кезең — НӘТИЖЕНІ ТАЛДАУ",
+            desc: "Рефлексия, педагог кері байланысы және қорытынды нәтижені талдау."
+          }
+        ],
+        videoCardTitle: "Бейнесабақтар мен теория",
+        videoCardDesc: "6 құндылықтың ұлттық және кәсіби негіздері бойынша интерактивті дәріс конспектісі.",
+        openVideoBtn: "Бейнесабақты қарау",
+        closeVideoBtn: "Жабу",
+        lessonHeading: "Бейнесабақ: 6 құндылық негіздері",
+        lessonNotes: "Негізгі тезистер: бейнесабақты көріп болған соң «Сабақты аяқталды деп белгілеу» батырмасын басыңыз.",
+        completeLessonBtn: "Сабақты аяқталды деп белгілеу",
+        completedText: "Бейнесабақ өтілді (нәтиже сақталды)"
+      },
+      ru: {
+        subtitle: "Результаты четырёх этапов автоматически сохраняются в личном кабинете.",
+        stages: [
+          "I этап — ЗНАНИЯ",
+          "II этап — ОПЫТ",
+          "III этап — ДЕЙСТВИЕ",
+          "IV этап — АНАЛИЗ РЕЗУЛЬТАТА"
+        ],
+        details: [
+          {
+            title: "I этап — ЗНАНИЯ (Теоретические материалы и первичная диагностика)",
+            desc: "Цель: сформировать у обучающегося понимание шести ключевых ценностей."
+          },
+          {
+            title: "II этап — ОПЫТ",
+            desc: "Применение ценностей через практические задания и учебные кейсы."
+          },
+          {
+            title: "III этап — ДЕЙСТВИЕ",
+            desc: "Выполнение практического действия/проекта и фиксация в портфолио."
+          },
+          {
+            title: "IV этап — АНАЛИЗ РЕЗУЛЬТАТА",
+            desc: "Рефлексия, обратная связь преподавателя и анализ итогов."
+          }
+        ],
+        videoCardTitle: "Видеоуроки и теория",
+        videoCardDesc: "Интерактивный конспект лекции по национальным и профессиональным основам 6 ценностей.",
+        openVideoBtn: "Смотреть видеоурок",
+        closeVideoBtn: "Закрыть",
+        lessonHeading: "Видеоурок: основы 6 ценностей",
+        lessonNotes: "Ключевые тезисы: после просмотра нажмите «Отметить урок пройденным».",
+        completeLessonBtn: "Отметить урок пройденным",
+        completedText: "Видеоурок пройден (результат сохранён)"
+      }
+    };
+
+    let currentLang = "kk";
+    let currentStage = 1;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-kk").classList.toggle("active", lang === "kk");
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+      renderUI();
+
+      const playerBox = document.getElementById("videoPlayerBox");
+      if (playerBox.style.display !== "none") {
+        document.getElementById("ytIframe").src = `https://www.youtube.com/embed/${VIDEO_IDS[currentLang]}`;
+      }
+    }
+
+    function selectStage(stageNum) {
+      currentStage = stageNum;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`st-${i}`).classList.toggle("active", i === stageNum);
+      }
+      document.getElementById("stage1Block").style.display = stageNum === 1 ? "block" : "none";
+      renderUI();
+    }
+
+    function openVideoLesson() {
+      const box = document.getElementById("videoPlayerBox");
+      const iframe = document.getElementById("ytIframe");
+      box.style.display = "block";
+      iframe.src = `https://www.youtube.com/embed/${VIDEO_IDS[currentLang]}`;
+      renderLessonStatus();
+    }
+
+    function closeVideoLesson() {
+      const box = document.getElementById("videoPlayerBox");
+      const iframe = document.getElementById("ytIframe");
+      iframe.src = "";
+      box.style.display = "none";
+    }
+
+    function completeLesson() {
+      localStorage.setItem("qundylyq_lab_video_completed", "true");
+      renderLessonStatus();
+    }
+
+    function renderLessonStatus() {
+      const done = localStorage.getItem("qundylyq_lab_video_completed") === "true";
+      const badge = document.getElementById("lessonStatus");
+      const t = I18N[currentLang];
+      if (done) {
+        badge.textContent = t.completedText;
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function renderUI() {
+      const t = I18N[currentLang];
+      document.getElementById("subtitle").textContent = t.subtitle;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`st-${i + 1}`).textContent = t.stages[i];
+      }
+      const d = t.details[currentStage - 1];
+      document.getElementById("stageTitle").textContent = d.title;
+      document.getElementById("stageDesc").textContent = d.desc;
+      document.getElementById("videoCardTitle").textContent = t.videoCardTitle;
+      document.getElementById("videoCardDesc").textContent = t.videoCardDesc;
+      document.getElementById("openVideoBtn").textContent = t.openVideoBtn;
+      document.getElementById("closeVideoBtn").textContent = t.closeVideoBtn;
+      document.getElementById("lessonHeading").textContent = t.lessonHeading;
+      document.getElementById("lessonNotes").textContent = t.lessonNotes;
+      document.getElementById("completeLessonBtn").textContent = t.completeLessonBtn;
+      renderLessonStatus();
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>
