@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUNDYLYQ LAB</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #071324;
+      color: #f1f5f9;
+      line-height: 1.5;
+      padding: 14px;
+      padding-bottom: 44px;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background-color: #0e223d;
+      border: 1px solid #254b75;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #f5c542;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .lang-box {
+      display: inline-flex;
+      background-color: #071222;
+      border: 1px solid #254b75;
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background-color: #14b8a6;
+      color: #041018;
+    }
+
+    .btn {
+      border: 1px solid #254b75;
+      background-color: #132d50;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-gold {
+      background-color: #f5c542;
+      border-color: #f5c542;
+      color: #091322;
+      font-weight: 700;
+    }
+
+    .btn-teal {
+      background-color: #14b8a6;
+      border-color: #14b8a6;
+      color: #041218;
+      font-weight: 700;
+    }
+
+    .btn-red {
+      background-color: #3b161c;
+      border-color: #991b1b;
+      color: #fca5a5;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      border: 1px solid #254b75;
+      background-color: #0e223d;
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background-color: #16375e;
+      border-color: #f5c542;
+      color: #f1f5f9;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background-color: #0e223d;
+      border: 1px solid #254b75;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card-gold {
+      border-color: #c99b24;
+    }
+
+    .h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f5c542;
+      margin-bottom: 5px;
+    }
+
+    .desc {
+      font-size: 0.88rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .stage-box {
+      background-color: #091930;
+      border: 1px solid #254b75;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .stage-box.selected {
+      background-color: #153358;
+      border-color: #f5c542;
+    }
+
+    .stage-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #2dd4bf;
+      text-transform: uppercase;
+    }
+
+    .stage-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 3px 0 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-done {
+      background-color: #11382c;
+      color: #34d399;
+    }
+
+    .pill-todo {
+      background-color: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .task-ul {
+      list-style: none;
+      margin: 8px 0 14px;
+    }
+
+    .task-ul li {
+      background-color: #08162b;
+      border-left: 3px solid #14b8a6;
+      border-radius: 7px;
+      padding: 8px 11px;
+      margin-bottom: 7px;
+      font-size: 0.89rem;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background-color: #071426;
+      border: 1px solid #254b75;
+      color: #f1f5f9;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .video-card {
+      background-color: #071324;
+      border: 1px solid #254b75;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .link-teal {
+      color: #2dd4bf;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background-color: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #14b8a6;
+    }
+
+    .val-card {
+      background-color: #08162a;
+      border: 1px solid #1e4976;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .val-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #f5c542;
+    }
+
+    .val-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #2dd4bf;
+      margin: 2px 0 5px;
+    }
+
+    .val-text {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .list-item {
+      background-color: #071426;
+      border: 1px solid #254b75;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .list-title {
+      font-weight: 700;
+      color: #f5c542;
+      font-size: 0.92rem;
+    }
+
+    .list-sub {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      word-break: break-all;
+    }
+
+    .notice {
+      background-color: #26200d;
+      border: 1px solid #c99b24;
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #34d399;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">QUNDYLYQ LAB</div>
+        <div class="subtitle" id="subText"></div>
+      </div>
+      <div class="controls">
+        <div class="lang-box">
+          <button type="button" class="lang-btn active" id="langKkBtn">ҚАЗ</button>
+          <button type="button" class="lang-btn" id="langRuBtn">РУС</button>
+        </div>
+        <button type="button" class="btn btn-gold" id="topAccountBtn"></button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="lab" id="tabLabBtn"></button>
+      <button type="button" class="tab" data-tab="values" id="tabValuesBtn"></button>
+      <button type="button" class="tab" data-tab="portfolio" id="tabPortfolioBtn"></button>
+      <button type="button" class="tab" data-tab="account" id="tabAccountBtn"></button>
+    </div>
+
+    <div class="panel active" id="panel-lab">
+      <div class="grid-4" id="stagesGrid"></div>
+
+      <div class="card card-gold">
+        <div class="h2" id="stageTitle"></div>
+        <div class="desc" id="stageDesc"></div>
+
+        <div style="font-weight:700; color:#2dd4bf; margin-bottom:6px;" id="tasksLabel"></div>
+        <ul class="task-ul" id="tasksList"></ul>
+
+        <div class="field">
+          <label for="reflInput" id="reflLabel"></label>
+          <textarea id="reflInput"></textarea>
+        </div>
+
+        <div class="video-card">
+          <div>
+            <div style="font-weight:700; color:#f5c542;" id="videoHeading"></div>
+            <div style="font-size:0.84rem; color:#94a3b8;" id="videoHint"></div>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-teal" id="videoLink"></a>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-teal" id="completeStageBtn"></button>
+          <button type="button" class="btn btn-gold" id="nextStageBtn"></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div style="font-weight:700;" id="progressText"></div>
+            <div style="font-size:0.85rem; color:#94a3b8;" id="profileSummaryLine"></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-red" id="resetBtn"></button>
+            <button type="button" class="btn" id="confirmResetBtn" style="display:none;"></button>
+          </div>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-values">
+      <div class="card">
+        <div class="h2" id="valuesTitle"></div>
+        <div class="desc" id="valuesDesc"></div>
+        <div class="grid-3" id="valuesGrid"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-portfolio">
+      <div class="grid-2">
+        <div class="card">
+          <div class="h2" id="strTitle"></div>
+          <div class="desc" id="strDesc"></div>
+          <div class="field">
+            <label for="strNameInput" id="strNameLabel"></label>
+            <input type="text" id="strNameInput" />
+          </div>
+          <div class="field">
+            <label for="strNoteInput" id="strNoteLabel"></label>
+            <textarea id="strNoteInput" style="min-height:60px;"></textarea>
+          </div>
+          <button type="button" class="btn btn-teal" id="addStrBtn"></button>
+          <div id="strList" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="h2" id="certTitle"></div>
+          <div class="desc" id="certDesc"></div>
+          <div class="field">
+            <label for="certNameInput" id="certNameLabel"></label>
+            <input type="text" id="certNameInput" />
+          </div>
+          <div class="field">
+            <label for="certFileInput" id="certFileLabel"></label>
+            <input type="file" id="certFileInput" accept="image/*" />
+          </div>
+          <button type="button" class="btn btn-gold" id="addCertBtn"></button>
+          <div id="certList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h2" id="vidTitle"></div>
+        <div class="desc" id="vidDesc"></div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="vidNameInput" id="vidNameLabel"></label>
+            <input type="text" id="vidNameInput" />
+          </div>
+          <div class="field">
+            <label for="vidUrlInput" id="vidUrlLabel"></label>
+            <input type="url" id="vidUrlInput" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="vidNoteInput" id="vidNoteLabel"></label>
+          <textarea id="vidNoteInput" style="min-height:60px;"></textarea>
+        </div>
+        <div class="row-actions" style="margin-top:6px;">
+          <button type="button" class="btn btn-teal" id="addVidBtn"></button>
+          <button type="button" class="btn btn-gold" id="copyBtn"></button>
+        </div>
+        <div class="field" id="copyBox" style="display:none; margin-top:10px;">
+          <label for="copyArea" id="copyAreaLabel"></label>
+          <textarea id="copyArea" readonly></textarea>
+        </div>
+        <div id="vidList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-account">
+      <div class="card card-gold">
+        <div class="h2" id="accTitle"></div>
+        <div class="desc" id="accDesc"></div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="accNameInput" id="accNameLabel"></label>
+            <input type="text" id="accNameInput" />
+          </div>
+          <div class="field">
+            <label for="accEmailInput" id="accEmailLabel"></label>
+            <input type="email" id="accEmailInput" />
+          </div>
+          <div class="field">
+            <label for="accProfInput" id="accProfLabel"></label>
+            <input type="text" id="accProfInput" />
+          </div>
+          <div class="field">
+            <label for="accPassInput" id="accPassLabel"></label>
+            <input type="password" id="accPassInput" />
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-teal" id="saveAccBtn"></button>
+          <button type="button" class="btn" id="clearAccBtn"></button>
+        </div>
+        <div class="notice" id="accNotice"></div>
+      </div>
+    </div>
+
+    <div class="status-msg" id="statusLine"></div>
+  </div>
+
+  <script>
+    (function () {
+      var DATA = {
+        kk: {
+          sub: "Рухани және ұлттық құндылықтарға арналған 4 кезеңдік зертхана",
+          openAcc: "Жеке кабинет",
+          tabLab: "4 кезең",
+          tabValues: "6 құндылық",
+          tabPortfolio: "Портфолио",
+          tabAccount: "Аккаунт",
+          stageWord: "Кезең",
+          doneBadge: "Өтілді",
+          todoBadge: "Өтілмеген",
+          tasksHeading: "Кезең тапсырмалары",
+          reflLabel: "Осы кезең бойынша рефлексия",
+          reflPlaceholder: "Ойыңызды немесе мысалды жазыңыз...",
+          videoHeading: "Бейнесабақ (YouTube)",
+          videoHint: "Бейнені жаңа терезеде/браузерде ашу үшін басыңыз",
+          openVideo: "Бейнені ашу",
+          videoUrl: "https://www.youtube.com/watch?v=2ggg0-wLrwU",
+          markDone: "Кезеңді аяқталды деп белгілеу",
+          unmarkDone: "Аяқталды белгісін алу",
+          nextBtn: "Келесі кезең →",
+          progressFmt: function (d, p) { return "Орындалған кезеңдер: " + d + " / 4 (" + p + "%)"; },
+          profileLine: function (n, pr) {
+            if (!n && !pr) return "Профиль толтырылмаған — «Аккаунт» бөлімінде сақтауға болады.";
+            return "Қолданушы: " + (n || "Аты жазылмаған") + (pr ? " · Бағыты: " + pr : "");
+          },
+          resetText: "Прогресті тазарту",
+          confirmResetText: "Растау",
+          valuesTitle: "Алты негізгі құндылық",
+          valuesDesc: "Барлық мамандық пен өмірлік жағдайға ортақ базалық құндылықтар.",
+          strTitle: "Қасиеттер мен жетістіктер",
+          strDesc: "Өз бойыңыздағы мықты қасиеттер мен жетістіктерді жазыңыз.",
+          strNameLabel: "Қасиет немесе жетістік",
+          strNoteLabel: "Сипаттама / мысал",
+          addBtn: "Қосу",
+          certTitle: "Грамоталар, дипломдар және фотолар",
+          certDesc: "Марапат немесе фото атауын және файлын тіркеңіз.",
+          certNameLabel: "Атауы",
+          certFileLabel: "Сурет файлы",
+          saveBtn: "Сақтау",
+          vidTitle: "Бейнематериалдар",
+          vidDesc: "Өз бейнеңіздің сілтемесін және сипаттамасын қосыңыз.",
+          vidNameLabel: "Бейне атауы",
+          vidUrlLabel: "Видео сілтемесі",
+          vidNoteLabel: "Сипаттама",
+          copyBtn: "Қорытындыны көшіру",
+          copyAreaLabel: "Көшіруге арналған мәтін:",
+          accTitle: "Жеке кабинет / Аккаунт",
+          accDesc: "Профиль деректерін сақтаңыз — қайта кіргенде сақталады.",
+          accNameLabel: "Аты-жөні",
+          accEmailLabel: "Электрондық пошта",
+          accProfLabel: "Мамандық / Бағыт",
+          accPassLabel: "Құпиясөз",
+          saveAccBtn: "Деректерді сақтау",
+          clearAccBtn: "Профильді тазарту",
+          accNotice: "Деректер осы құрылғыда/браузерде сақталады (сайттан шығып қайта кіргенде қалады).",
+          msgSaved: "Сақталды",
+          msgDeleted: "Өшірілді",
+          msgReset: "Прогресс тазартылды",
+          msgCopied: "Мәтін дайындалды және буферге көшірілді",
+          msgNeedName: "Атауын енгізіңіз",
+          msgNeedUrl: "Сілтемені енгізіңіз",
+          stages: [
+            { short: "Білім", full: "1-кезең: Білім — Құндылықтардың мәні мен бастауы", desc: "Рухани және ұлттық құндылықтардың маңызын түсіну.", tasks: ["Бейнесабақтағы түйінді ойды жазыңыз.", "Күнделікті өмірдегі 3 құндылықты атаңыз.", "Құндылықтың нақты іспен көрінуін талдаңыз."] },
+            { short: "Тәжірибе", full: "2-кезең: Тәжірибе — Отбасы тәрбиесі және сабақтастық", desc: "Үлкенге құрмет, дәстүр және өмірлік тәжірибе.", tasks: ["Отбасылық немесе ортадағы игі дәстүрді жазыңыз.", "Үлкендерден алған пайдалы кеңесті бөлісіңіз.", "Өзара қолдау мысалын келтіріңіз."] },
+            { short: "Әрекет", full: "3-кезең: Әрекет — Қоғамдағы мәдениет, заң және әдеп", desc: "Әділдік, тәртіп және жауапкершілік.", tasks: ["Әділдік пен тәртіпке қатысты мысал келтіріңіз.", "Пайдалы шағын бастама ұсыныңыз.", "Қиын сәтте сабыр сақтау жолын жазыңыз."] },
+            { short: "Нәтижені талдау", full: "4-кезең: Нәтижені талдау — Жеке тәжірибе және портфолио", desc: "Нәтижені бағалау және портфолио толтыру.", tasks: ["Өзгерген көзқарасыңызды қорытындылаңыз.", "Портфолиоға қасиет, грамота/фото немесе видео қосыңыз.", "2 нақты даму мақсатын жазыңыз."] }
+          ],
+          values: [
+            { n: "01", t: "Тәуелсіздік және отаншылдық", d: "Ел тағдырына жанашырлық, тарихи сана мен мемлекетке құрмет." },
+            { n: "02", t: "Бірлік және ынтымақ", d: "Өзара түсіністік, татулық және ұжымдық қолдау." },
+            { n: "03", t: "Әділдік және жауапкершілік", d: "Адалдық, сөз бен істің бірлігі және шешімге жауапкершілік." },
+            { n: "04", t: "Заң және тәртіп", d: "Құқықтық мәдениет, ереже мен тәртіпті сақтау." },
+            { n: "05", t: "Еңбекқорлық және біліктілік", d: "Адал еңбек, кәсіби шеберлік және нәтижеге ұмтылу." },
+            { n: "06", t: "Жасампаздық және жаңашылдық", d: "Шығармашылық ойлау, жаңа шешімдер мен бастамалар." }
+          ]
+        },
+        ru: {
+          sub: "4-этапная лаборатория духовных и национальных ценностей",
+          openAcc: "Личный кабинет",
+          tabLab: "4 этапа",
+          tabValues: "6 ценностей",
+          tabPortfolio: "Портфолио",
+          tabAccount: "Аккаунт",
+          stageWord: "Этап",
+          doneBadge: "Пройден",
+          todoBadge: "Не пройден",
+          tasksHeading: "Задания этапа",
+          reflLabel: "Рефлексия по этапу",
+          reflPlaceholder: "Запишите мысли или пример из жизни...",
+          videoHeading: "Видеоурок (YouTube)",
+          videoHint: "Нажмите, чтобы открыть видео в браузере",
+          openVideo: "Открыть видео",
+          videoUrl: "https://www.youtube.com/watch?v=fLt_fA8tjU8",
+          markDone: "Отметить этап как завершённый",
+          unmarkDone: "Снять отметку завершения",
+          nextBtn: "Следующий этап →",
+          progressFmt: function (d, p) { return "Выполнено этапов: " + d + " / 4 (" + p + "%)"; },
+          profileLine: function (n, pr) {
+            if (!n && !pr) return "Профиль не заполнен — можно заполнить во вкладке «Аккаунт».";
+            return "Пользователь: " + (n || "Имя не указано") + (pr ? " · Направление: " + pr : "");
+          },
+          resetText: "Сбросить прогресс",
+          confirmResetText: "Подтвердить",
+          valuesTitle: "Шесть базовых ценностей",
+          valuesDesc: "Универсальные ориентиры для любой специальности и жизненной ситуации.",
+          strTitle: "Достоинства и достижения",
+          strDesc: "Запишите свои сильные качества, навыки и достижения.",
+          strNameLabel: "Качество или достижение",
+          strNoteLabel: "Описание / пример",
+          addBtn: "Добавить",
+          certTitle: "Грамоты, дипломы и фото",
+          certDesc: "Укажите название награды/фото и прикрепите файл.",
+          certNameLabel: "Название",
+          certFileLabel: "Файл изображения",
+          saveBtn: "Сохранить",
+          vidTitle: "Видеоматериалы",
+          vidDesc: "Добавьте ссылку на своё видео и краткое описание.",
+          vidNameLabel: "Название видео",
+          vidUrlLabel: "Ссылка на видео",
+          vidNoteLabel: "Описание",
+          copyBtn: "Скопировать сводку",
+          copyAreaLabel: "Текст для копирования:",
+          accTitle: "Личный кабинет / Аккаунт",
+          accDesc: "Сохраните данные профиля — при выходе и повторном входе они остаются.",
+          accNameLabel: "Имя / ФИО",
+          accEmailLabel: "Электронная почта",
+          accProfLabel: "Профессия / Направление",
+          accPassLabel: "Пароль",
+          saveAccBtn: "Сохранить данные",
+          clearAccBtn: "Очистить профиль",
+          accNotice: "Данные сохраняются в локальном хранилище этого устройства/браузера (при закрытии и повторном открытии сохраняются, если среда не очищает хранилище при выходе).",
+          msgSaved: "Сохранено",
+          msgDeleted: "Удалено",
+          msgReset: "Прогресс сброшен",
+          msgCopied: "Текст подготовлен и скопирован в буфер обмена",
+          msgNeedName: "Введите название",
+          msgNeedUrl: "Введите ссылку",
+          stages: [
+            { short: "Білім · Знания", full: "1-й этап: Білім (Знания) — Смысл и истоки ценностей", desc: "Осмысление духовных и национальных ценностей.", tasks: ["Запишите главную мысль видеоурока.", "Назовите 3 ценности из повседневной жизни.", "Подумайте о проявлении ценности в поступках."] },
+            { short: "Тәжірибе · Опыт", full: "2-й этап: Тәжірибе (Опыт) — Семейное воспитание и преемственность", desc: "Уважение к старшим, традиции и опыт.", tasks: ["Опишите добрую традицию семьи или окружения.", "Вспомните полезный совет старшего поколения.", "Приведите пример взаимной поддержки."] },
+            { short: "Әрекет · Действие", full: "3-й этап: Әрекет (Действие) — Культура, закон и этика", desc: "Справедливость, порядок и ответственность.", tasks: ["Разберите пример справедливости и порядка.", "Предложите небольшую полезную инициативу.", "Опишите сохранение выдержки в сложных ситуациях."] },
+            { short: "Нәтижені талдау", full: "4-й этап: Нәтижені талдау (Анализ результатов) — Портфолио", desc: "Подведение итогов и формирование портфолио.", tasks: ["Подведите итог изменениям взглядов.", "Добавьте качества, грамоту/фото или видео.", "Сформулируйте 2 цели личного развития."] }
+          ],
+          values: [
+            { n: "01", t: "Независимость и патриотизм", d: "Сопричастность судьбе страны, историческая память и уважение к государству." },
+            { n: "02", t: "Единство и солидарность", d: "Взаимопонимание, согласие и командная поддержка." },
+            { n: "03", t: "Справедливость и ответственность", d: "Честность, единство слова и дела, ответственность за решения." },
+            { n: "04", t: "Закон и порядок", d: "Правовая культура, соблюдение правил и норм." },
+            { n: "05", t: "Трудолюбие и профессионализм", d: "Упорный труд, мастерство и ориентация на результат." },
+            { n: "06", t: "Созидание и новаторство", d: "Творческое мышление, новые решения и инициативы." }
+          ]
+        }
+      };
+
+      var memStore = {};
+      function getStore(k) {
+        try {
+          if (window.localStorage) {
+            var v = window.localStorage.getItem(k);
+            if (v !== null) return v;
+          }
+        } catch (e) {}
+        try {
+          if (window.sessionStorage) {
+            var sv = window.sessionStorage.getItem(k);
+            if (sv !== null) return sv;
+          }
+        } catch (e2) {}
+        return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+      }
+      function setStore(k, v) {
+        memStore[k] = v;
+        try {
+          if (window.localStorage) window.localStorage.setItem(k, v);
+        } catch (e) {}
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem(k, v);
+        } catch (e2) {}
+      }
+      function loadObj(k, defVal) {
+        try {
+          var raw = getStore(k);
+          return raw ? JSON.parse(raw) : defVal;
+        } catch (e) {
+          return defVal;
+        }
+      }
+      function saveObj(k, obj) {
+        try {
+          setStore(k, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      var lang = getStore("qlab_acc2_lang") === "ru" ? "ru" : "kk";
+      var stageIdx = 0;
+      var confirmArmed = false;
+      var doneList = loadObj("qlab_acc2_done", [false, false, false, false]);
+      var reflList = loadObj("qlab_acc2_refl", ["", "", "", ""]);
+      var profile = loadObj("qlab_acc2_prof", { name: "", email: "", prof: "", pass: "" });
+      var portfolio = loadObj("qlab_acc2_port", { strengths: [], certs: [], videos: [] });
+
+      function setStatus(txt) {
+        var el = document.getElementById("statusLine");
+        if (el) el.textContent = txt || "";
+      }
+
+      function render() {
+        var t = DATA[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("langKkBtn").className = "lang-btn" + (lang === "kk" ? " active" : "");
+        document.getElementById("langRuBtn").className = "lang-btn" + (lang === "ru" ? " active" : "");
+
+        document.getElementById("subText").textContent = t.sub;
+        document.getElementById("topAccountBtn").textContent = t.openAcc;
+        document.getElementById("tabLabBtn").textContent = t.tabLab;
+        document.getElementById("tabValuesBtn").textContent = t.tabValues;
+        document.getElementById("tabPortfolioBtn").textContent = t.tabPortfolio;
+        document.getElementById("tabAccountBtn").textContent = t.tabAccount;
+
+        var sg = document.getElementById("stagesGrid");
+        sg.innerHTML = "";
+        for (var i = 0; i < 4; i++) {
+          (function (idx) {
+            var box = document.createElement("div");
+            box.className = "stage-box" + (idx === stageIdx ? " selected" : "");
+            var isDone = Boolean(doneList[idx]);
+            box.innerHTML =
+              '<div class="stage-kicker">' + t.stageWord + " " + (idx + 1) + "</div>" +
+              '<div class="stage-name">' + t.stages[idx].short + "</div>" +
+              '<span class="pill ' + (isDone ? "pill-done" : "pill-todo") + '">' + (isDone ? t.doneBadge : t.todoBadge) + "</span>";
+            box.onclick = function () {
+              stageIdx = idx;
+              confirmArmed = false;
+              render();
+            };
+            sg.appendChild(box);
+          })(i);
+        }
+
+        var st = t.stages[stageIdx];
+        document.getElementById("stageTitle").textContent = st.full;
+        document.getElementById("stageDesc").textContent = st.desc;
+        document.getElementById("tasksLabel").textContent = t.tasksHeading;
+
+        var tl = document.getElementById("tasksList");
+        tl.innerHTML = "";
+        for (var j = 0; j < st.tasks.length; j++) {
+          var li = document.createElement("li");
+          li.textContent = st.tasks[j];
+          tl.appendChild(li);
+        }
+
+        document.getElementById("reflLabel").textContent = t.reflLabel;
+        var ri = document.getElementById("reflInput");
+        ri.placeholder = t.reflPlaceholder;
+        ri.value = reflList[stageIdx] || "";
+
+        document.getElementById("videoHeading").textContent = t.videoHeading;
+        document.getElementById("videoHint").textContent = t.videoHint;
+        var vl = document.getElementById("videoLink");
+        vl.textContent = t.openVideo;
+        vl.href = t.videoUrl;
+
+        document.getElementById("completeStageBtn").textContent = doneList[stageIdx] ? t.unmarkDone : t.markDone;
+        document.getElementById("nextStageBtn").textContent = t.nextBtn;
+
+        var doneCount = 0;
+        for (var k = 0; k < 4; k++) if (doneList[k]) doneCount++;
+        var pct = Math.round((doneCount / 4) * 100);
+        document.getElementById("progressText").textContent = t.progressFmt(doneCount, pct);
+        document.getElementById("profileSummaryLine").textContent = t.profileLine(profile.name, profile.prof);
+        document.getElementById("progressBar").style.width = pct + "%";
+
+        document.getElementById("resetBtn").textContent = t.resetText;
+        document.getElementById("confirmResetBtn").textContent = t.confirmResetText;
+        document.getElementById("confirmResetBtn").style.display = confirmArmed ? "inline-block" : "none";
+
+        document.getElementById("valuesTitle").textContent = t.valuesTitle;
+        document.getElementById("valuesDesc").textContent = t.valuesDesc;
+        var vg = document.getElementById("valuesGrid");
+        vg.innerHTML = "";
+        for (var v = 0; v < t.values.length; v++) {
+          var vc = document.createElement("div");
+          vc.className = "val-card";
+          vc.innerHTML =
+            '<div class="val-num">' + t.values[v].n + "</div>" +
+            '<div class="val-title">' + t.values[v].t + "</div>" +
+            '<div class="val-text">' + t.values[v].d + "</div>";
+          vg.appendChild(vc);
+        }
+
+        document.getElementById("strTitle").textContent = t.strTitle;
+        document.getElementById("strDesc").textContent = t.strDesc;
+        document.getElementById("strNameLabel").textContent = t.strNameLabel;
+        document.getElementById("strNoteLabel").textContent = t.strNoteLabel;
+        document.getElementById("addStrBtn").textContent = t.addBtn;
+
+        document.getElementById("certTitle").textContent = t.certTitle;
+        document.getElementById("certDesc").textContent = t.certDesc;
+        document.getElementById("certNameLabel").textContent = t.certNameLabel;
+        document.getElementById("certFileLabel").textContent = t.certFileLabel;
+        document.getElementById("addCertBtn").textContent = t.saveBtn;
+
+        document.getElementById("vidTitle").textContent = t.vidTitle;
+        document.getElementById("vidDesc").textContent = t.vidDesc;
+        document.getElementById("vidNameLabel").textContent = t.vidNameLabel;
+        document.getElementById("vidUrlLabel").textContent = t.vidUrlLabel;
+        document.getElementById("vidNoteLabel").textContent = t.vidNoteLabel;
+        document.getElementById("addVidBtn").textContent = t.addBtn;
+        document.getElementById("copyBtn").textContent = t.copyBtn;
+        document.getElementById("copyAreaLabel").textContent = t.copyAreaLabel;
+
+        renderLists();
+
+        document.getElementById("accTitle").textContent = t.accTitle;
+        document.getElementById("accDesc").textContent = t.accDesc;
+        document.getElementById("accNameLabel").textContent = t.accNameLabel;
+        document.getElementById("accEmailLabel").textContent = t.accEmailLabel;
+        document.getElementById("accProfLabel").textContent = t.accProfLabel;
+        document.getElementById("accPassLabel").textContent = t.accPassLabel;
+        document.getElementById("saveAccBtn").textContent = t.saveAccBtn;
+        document.getElementById("clearAccBtn").textContent = t.clearAccBtn;
+        document.getElementById("accNotice").textContent = t.accNotice;
+
+        if (document.activeElement !== document.getElementById("accNameInput")) document.getElementById("accNameInput").value = profile.name || "";
+        if (document.activeElement !== document.getElementById("accEmailInput")) document.getElementById("accEmailInput").value = profile.email || "";
+        if (document.activeElement !== document.getElementById("accProfInput")) document.getElementById("accProfInput").value = profile.prof || "";
+        if (document.activeElement !== document.getElementById("accPassInput")) document.getElementById("accPassInput").value = profile.pass || "";
+      }
+
+      function renderLists() {
+        var sl = document.getElementById("strList");
+        sl.innerHTML = "";
+        for (var i = 0; i < portfolio.strengths.length; i++) {
+          (function (idx) {
+            var item = portfolio.strengths[idx];
+            var box = document.createElement("div");
+            box.className = "list-item";
+            var top = document.createElement("div");
+            top.className = "list-head";
+            var tt = document.createElement("div");
+            tt.className = "list-title";
+            tt.textContent = item.title;
+            var db = document.createElement("button");
+            db.type = "button";
+            db.className = "btn btn-red";
+            db.style.padding = "3px 8px";
+            db.textContent = "✕";
+            db.onclick = function () {
+              portfolio.strengths.splice(idx, 1);
+              saveObj("qlab_acc2_port", portfolio);
+              renderLists();
+              setStatus(DATA[lang].msgDeleted);
+            };
+            top.appendChild(tt);
+            top.appendChild(db);
+            box.appendChild(top);
+            if (item.note) {
+              var nt = document.createElement("div");
+              nt.className = "list-sub";
+              nt.textContent = item.note;
+              box.appendChild(nt);
+            }
+            sl.appendChild(box);
+          })(i);
+        }
+
+        var cl = document.getElementById("certList");
+        cl.innerHTML = "";
+        for (var c = 0; c < portfolio.certs.length; c++) {
+          (function (idx) {
+            var cItem = portfolio.certs[idx];
+            var box = document.createElement("div");
+            box.className = "list-item";
+            var top = document.createElement("div");
+            top.className = "list-head";
+            var tt = document.createElement("div");
+            tt.className = "list-title";
+            tt.textContent = cItem.title;
+            var db = document.createElement("button");
+            db.type = "button";
+            db.className = "btn btn-red";
+            db.style.padding = "3px 8px";
+            db.textContent = "✕";
+            db.onclick = function () {
+              portfolio.certs.splice(idx, 1);
+              saveObj("qlab_acc2_port", portfolio);
+              renderLists();
+              setStatus(DATA[lang].msgDeleted);
+            };
+            top.appendChild(tt);
+            top.appendChild(db);
+            box.appendChild(top);
+            if (cItem.fileName) {
+              var fn = document.createElement("div");
+              fn.className = "list-sub";
+              fn.textContent = cItem.fileName;
+              box.appendChild(fn);
+            }
+            cl.appendChild(box);
+          })(c);
+        }
+
+        var vl = document.getElementById("vidList");
+        vl.innerHTML = "";
+        for (var v = 0; v < portfolio.videos.length; v++) {
+          (function (idx) {
+            var vItem = portfolio.videos[idx];
+            var box = document.createElement("div");
+            box.className = "list-item";
+            var top = document.createElement("div");
+            top.className = "list-head";
+            var tt = document.createElement("div");
+            tt.className = "list-title";
+            tt.textContent = vItem.title;
+            var db = document.createElement("button");
+            db.type = "button";
+            db.className = "btn btn-red";
+            db.style.padding = "3px 8px";
+            db.textContent = "✕";
+            db.onclick = function () {
+              portfolio.videos.splice(idx, 1);
+              saveObj("qlab_acc2_port", portfolio);
+              renderLists();
+              setStatus(DATA[lang].msgDeleted);
+            };
+            top.appendChild(tt);
+            top.appendChild(db);
+            box.appendChild(top);
+
+            var ln = document.createElement("a");
+            ln.className = "link-teal";
+            ln.href = vItem.url;
+            ln.target = "_blank";
+            ln.rel = "noopener noreferrer";
+            ln.textContent = vItem.url;
+            box.appendChild(ln);
+
+            if (vItem.note) {
+              var nt = document.createElement("div");
+              nt.className = "list-sub";
+              nt.style.marginTop = "4px";
+              nt.textContent = vItem.note;
+              box.appendChild(nt);
+            }
+            vl.appendChild(box);
+          })(v);
+        }
+      }
+
+      function openTab(tabName) {
+        var tabs = document.querySelectorAll(".tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].className = "tab" + (tabs[i].getAttribute("data-tab") === tabName ? " active" : "");
+        }
+        var panels = document.querySelectorAll(".panel");
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].className = "panel" + (panels[j].id === "panel-" + tabName ? " active" : "");
+        }
+      }
+
+      document.getElementById("langKkBtn").onclick = function () {
+        lang = "kk";
+        setStore("qlab_acc2_lang", "kk");
+        render();
+      };
+      document.getElementById("langRuBtn").onclick = function () {
+        lang = "ru";
+        setStore("qlab_acc2_lang", "ru");
+        render();
+      };
+      document.getElementById("topAccountBtn").onclick = function () { openTab("account"); };
+
+      var tabEls = document.querySelectorAll(".tab");
+      for (var tIdx = 0; tIdx < tabEls.length; tIdx++) {
+        (function (el) {
+          el.onclick = function () { openTab(el.getAttribute("data-tab")); };
+        })(tabEls[tIdx]);
+      }
+
+      document.getElementById("reflInput").oninput = function () {
+        reflList[stageIdx] = this.value;
+        saveObj("qlab_acc2_refl", reflList);
+      };
+
+      document.getElementById("completeStageBtn").onclick = function () {
+        doneList[stageIdx] = !doneList[stageIdx];
+        saveObj("qlab_acc2_done", doneList);
+        render();
+        setStatus(DATA[lang].msgSaved);
+      };
+
+      document.getElementById("nextStageBtn").onclick = function () {
+        stageIdx = (stageIdx + 1) % 4;
+        confirmArmed = false;
+        render();
+      };
+
+      document.getElementById("resetBtn").onclick = function () {
+        confirmArmed = !confirmArmed;
+        render();
+      };
+
+      document.getElementById("confirmResetBtn").onclick = function () {
+        doneList = [false, false, false, false];
+        confirmArmed = false;
+        saveObj("qlab_acc2_done", doneList);
+        render();
+        setStatus(DATA[lang].msgReset);
+      };
+
+      document.getElementById("addStrBtn").onclick = function () {
+        var ni = document.getElementById("strNameInput");
+        var ti = document.getElementById("strNoteInput");
+        var title = ni.value.trim();
+        if (!title) { setStatus(DATA[lang].msgNeedName); return; }
+        portfolio.strengths.unshift({ title: title, note: ti.value.trim() });
+        saveObj("qlab_acc2_port", portfolio);
+        ni.value = "";
+        ti.value = "";
+        renderLists();
+        setStatus(DATA[lang].msgSaved);
+      };
+
+      document.getElementById("addCertBtn").onclick = function () {
+        var ni = document.getElementById("certNameInput");
+        var fi = document.getElementById("certFileInput");
+        var title = ni.value.trim();
+        if (!title) { setStatus(DATA[lang].msgNeedName); return; }
+        var fileName = (fi.files && fi.files[0]) ? fi.files[0].name : "";
+        portfolio.certs.unshift({ title: title, fileName: fileName });
+        saveObj("qlab_acc2_port", portfolio);
+        ni.value = "";
+        fi.value = "";
+        renderLists();
+        setStatus(DATA[lang].msgSaved);
+      };
+
+      document.getElementById("addVidBtn").onclick = function () {
+        var ni = document.getElementById("vidNameInput");
+        var ui = document.getElementById("vidUrlInput");
+        var ti = document.getElementById("vidNoteInput");
+        var title = ni.value.trim();
+        var url = ui.value.trim();
+        if (!title) { setStatus(DATA[lang].msgNeedName); return; }
+        if (!url) { setStatus(DATA[lang].msgNeedUrl); return; }
+        portfolio.videos.unshift({ title: title, url: url, note: ti.value.trim() });
+        saveObj("qlab_acc2_port", portfolio);
+        ni.value = "";
+        ui.value = "";
+        ti.value = "";
+        renderLists();
+        setStatus(DATA[lang].msgSaved);
+      };
+
+      document.getElementById("copyBtn").onclick = function () {
+        var doneCount = 0;
+        for (var i = 0; i < 4; i++) if (doneList[i]) doneCount++;
+        var summary = [
+          "QUNDYLYQ LAB",
+          profile.name ? "Имя / Аты: " + profile.name : "",
+          profile.prof ? "Направление / Бағыт: " + profile.prof : "",
+          "Этапы / Кезеңдер: " + doneCount + " / 4",
+          "Качества / Қасиеттер: " + (portfolio.strengths.map(function (x) { return x.title; }).join(", ") || "—"),
+          "Грамоты / Грамоталар: " + (portfolio.certs.map(function (x) { return x.title; }).join(", ") || "—"),
+          "Видео: " + (portfolio.videos.map(function (x) { return x.title + " (" + x.url + ")"; }).join("; ") || "—")
+        ].filter(Boolean).join("
+");
+
+        var box = document.getElementById("copyBox");
+        var area = document.getElementById("copyArea");
+        area.value = summary;
+        box.style.display = "block";
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).catch(function () {});
+          }
+        } catch (e) {}
+        setStatus(DATA[lang].msgCopied);
+      };
+
+      document.getElementById("saveAccBtn").onclick = function () {
+        profile = {
+          name: document.getElementById("accNameInput").value.trim(),
+          email: document.getElementById("accEmailInput").value.trim(),
+          prof: document.getElementById("accProfInput").value.trim(),
+          pass: document.getElementById("accPassInput").value
+        };
+        saveObj("qlab_acc2_prof", profile);
+        render();
+        setStatus(DATA[lang].msgSaved);
+      };
+
+      document.getElementById("clearAccBtn").onclick = function () {
+        profile = { name: "", email: "", prof: "", pass: "" };
+        saveObj("qlab_acc2_prof", profile);
+        render();
+        setStatus(DATA[lang].msgDeleted);
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>
