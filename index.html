@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUNDYLYQ LAB — Бірыңғай цифрлық білім беру платформасы</title>
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-light: #15315B;
+    --turquoise: #0D9488;
+    --turquoise-light: #14B8A6;
+    --gold: #D97706;
+    --gold-light: #F59E0B;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+  /* National ornament subtle top border */
+  body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 1000;
+    background: repeating-linear-gradient(90deg, var(--navy) 0 24px, var(--gold) 24px 36px, var(--turquoise) 36px 60px);
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 270px; background: var(--navy); color: var(--white);
+    display: flex; flex-direction: column; padding: 22px 14px; position: fixed; top: 4px; bottom: 0; left: 0; overflow-y: auto; z-index: 900;
+    transition: transform 0.25s ease;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 18px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .brand-logo {
+    width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--turquoise), var(--gold));
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 17px; letter-spacing: 0.5px; }
+  .brand p { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+
+  .nav-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .nav-btn {
+    width: 100%; text-align: left; background: transparent; border: none; color: #CBD5E1;
+    padding: 11px 14px; border-radius: 9px; cursor: pointer; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 10px; transition: 0.2s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .nav-btn.active { background: linear-gradient(90deg, var(--turquoise), #0F766E); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+
+  /* Main Area */
+  .main { margin-left: 270px; flex: 1; padding: 24px 28px 60px; max-width: 1400px; width: 100%; }
+
+  /* Topbar */
+  .topbar {
+    background: var(--white); padding: 14px 20px; border-radius: var(--radius); border: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+  }
+  .mobile-menu-btn { display: none; background: var(--navy); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .slogan-pill {
+    background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  select, input, textarea {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 14px; background: var(--white); color: var(--text);
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--turquoise); border-color: transparent; }
+
+  .lang-switch { display: flex; background: var(--bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); }
+  .lang-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); }
+  .lang-btn.active { background: var(--navy); color: #fff; }
+
+  /* Cards & Grid */
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, #0F766E 100%);
+    color: var(--white); padding: 28px; border-radius: 16px; margin-bottom: 22px; position: relative; overflow: hidden;
+  }
+  .hero h2 { font-size: 24px; margin-bottom: 8px; }
+  .hero p { color: #CBD5E1; max-width: 780px; line-height: 1.55; font-size: 15px; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 8px; font-size: 13px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+  .card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .card h3 { font-size: 17px; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 14px; line-height: 1.5; color: #334155; }
+
+  .btn {
+    background: var(--turquoise); color: #fff; border: none; padding: 9px 16px; border-radius: 8px;
+    font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: #0F766E; }
+  .btn-navy { background: var(--navy); }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-gold { background: var(--gold); }
+  .btn-gold:hover { background: #B45309; }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { background: var(--bg); }
+  .btn-danger { background: #DC2626; }
+
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #CCFBF1; color: #115E59; }
+  .tag-gold { background: #FEF3C7; color: #92400E; }
+  .tag-navy { background: #E0E7FF; color: #1E3A8A; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn {
+    padding: 10px 16px; border-radius: 9px; border: 1px solid var(--border); background: var(--white);
+    font-weight: 600; cursor: pointer; color: var(--text); font-size: 14px;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Progress Bar */
+  .progress-wrap { background: #E2E8F0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
+  .progress-fill { background: linear-gradient(90deg, var(--turquoise), var(--gold)); height: 100%; transition: width 0.3s; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  th { background: #F8FAFC; color: var(--navy); font-weight: 600; }
+
+  /* Form layout */
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--white); border-radius: 14px; max-width: 640px; width: 100%; padding: 24px; max-height: 90vh; overflow-y: auto; }
+
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 16px; }
+    .mobile-menu-btn { display: inline-block; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">QL</div>
+    <div>
+      <h1>QUNDYLYQ LAB</h1>
+      <p id="brand-sub">Бірыңғай білім беру платформасы</p>
+    </div>
+  </div>
+  <ul class="nav-list" id="nav-list"></ul>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <span class="slogan-pill" id="slogan-text">«Құндылықтан – кәсіби тұлғаға»</span>
+    </div>
+    <div class="controls">
+      <select id="role-switcher" onchange="switchRole(this.value)" title="Рөлді таңдау">
+        <option value="student">Рөл: Білім алушы</option>
+        <option value="teacher">Рөл: Педагог</option>
+        <option value="admin">Рөл: Әкімші</option>
+      </select>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-kk" onclick="setLang('kk')">ҚАЗ</button>
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">РУС</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. БАСТЫ БЕТ -->
+  <section id="sec-home" class="section active">
+    <div class="hero">
+      <h2 id="hero-title">QUNDYLYQ LAB — Ұлттық және кәсіби құндылықтар платформасы</h2>
+      <p id="hero-desc">Теориялық білімнен күнделікті тәжірибеге, нақты іс-әрекетке және нәтижені педагогикалық саралауға дейінгі бірыңғай цифрлық экожүйе.</p>
+      <div class="hero-badges">
+        <span class="badge">🌐 Web (Safari / Chrome)</span>
+        <span class="badge">📱 Android (MIT App Inventor API)</span>
+        <span class="badge">☁️ Cloud Sync + Offline LocalStorage</span>
+        <span class="badge">🎯 6 бекітілген құндылық · 4 кезең</span>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px;" id="home-kpis"></div>
+
+    <h3 style="margin-bottom:12px; color:var(--navy);" id="home-values-heading">Алты бекітілген құндылық жүйесі</h3>
+    <div class="grid-3" id="home-values-grid"></div>
+  </section>
+
+  <!-- 2. ҚҰНДЫЛЫҚТАР -->
+  <section id="sec-values" class="section">
+    <div class="card" style="margin-bottom:18px;">
+      <h3 id="val-page-title">Алты бекітілген құндылық</h3>
+      <p id="val-page-sub">Платформада тек осы алты құндылық қолданылады. Әр құндылықтың анықтамасы, мақсаты, өмірдегі көрінісі және практикалық тапсырмалары бар.</p>
+    </div>
+    <div class="grid-2" id="values-detail-grid"></div>
+  </section>
+
+  <!-- 3. ҚҰНДЫЛЫҚТАР ЛАБОРАТОРИЯСЫ -->
+  <section id="sec-lab" class="section">
+    <div class="card" style="margin-bottom:16px;">
+      <h3 id="lab-title">Құндылықтар лабораториясы (4 педагогикалық кезең)</h3>
+      <p id="lab-sub">Төрт кезеңнің нәтижелері автоматты түрде жеке кабинетте сақталады.</p>
+    </div>
+    <div class="tabs" id="lab-tabs"></div>
+    <div id="lab-content"></div>
+  </section>
+
+  <!-- 4. ТАПСЫРМАЛАР ЖӘНЕ ЭТИКАЛЫҚ КОМПАС -->
+  <section id="sec-tasks" class="section">
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <span class="tag tag-gold">🧭 Этикалық компас</span>
+        <h3 style="margin-top:8px;" id="compass-title">Кәсіби және өмірлік жағдаяттар навигаторы</h3>
+        <p id="compass-desc">Мамандық бағытын таңдап, күрделі этикалық жағдаят бойынша өз шешіміңізді негіздеңіз:</p>
+        <div class="form-group" style="margin-top:12px;">
+          <label id="lbl-specialty">Мамандық бағыты:</label>
+          <select id="compass-spec" onchange="renderCompassScenario()">
+            <option value="it">IT және техникалық мамандықтар</option>
+            <option value="ped">Педагогика және білім беру</option>
+            <option value="art">Шығармашылық және дизайн</option>
+            <option value="gen">Жалпы қоғамдық-құқықтық бағыт</option>
+          </select>
+        </div>
+        <div id="compass-box" style="background:#F8FAFC; padding:14px; border-radius:10px; border:1px solid var(--border);"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="task-submit-title">Жағдаяттық тапсырмаға жауап беру</h3>
+        <div class="form-group">
+          <label id="lbl-select-task">Тапсырманы таңдаңыз:</label>
+          <select id="task-select"></select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-answer">Сіздің шешіміңіз және дәлеліңіз:</label>
+          <textarea id="task-answer" rows="4" placeholder="Өз ұстанымыңызды жазыңыз..."></textarea>
+        </div>
+        <button class="btn" onclick="submitTaskAnswer()" id="btn-send-answer">Жауапты жіберу</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="tasks-list-title">Барлық мамандықтарға арналған тапсырмалар және педагог кері байланысы</h3>
+      <div id="tasks-list"></div>
+    </div>
+  </section>
+
+  <!-- 5. АЛДЫН АЛА ДАЙЫНДЫҚ -->
+  <section id="sec-prep" class="section">
+    <div class="card" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h3 id="prep-title">Алдын ала дайындық</h3>
+        <p id="prep-sub">Болашақ тақырыптар, қысқаша конспектілер, бейнематериалдар және өзін-өзі тексеру.</p>
+      </div>
+      <button class="btn btn-navy" id="btn-add-prep" onclick="openPrepModal()" style="display:none;">+ Жаңа тақырып қосу</button>
+    </div>
+    <div class="grid-2" id="prep-grid"></div>
+  </section>
+
+  <!-- 6. ЭЛЕКТРОНДЫ ПОРТФОЛИО -->
+  <section id="sec-portfolio" class="section">
+    <div class="card" style="margin-bottom:18px;">
+      <h3 id="port-title">Электронды портфолио</h3>
+      <p id="port-sub">Дипломдар, сертификаттар, жобалық және шығармашылық жұмыстарды құндылықтармен байланыстырып сақтаңыз.</p>
+      <div class="grid-3" style="margin-top:14px;">
+        <div class="form-group">
+          <label id="lbl-port-name">Материал атауы</label>
+          <input type="text" id="port-name" placeholder="Мысалы: Волонтерлік жоба сертификаты">
+        </div>
+        <div class="form-group">
+          <label id="lbl-port-cat">Санаты</label>
+          <select id="port-cat">
+            <option value="Диплом / Сертификат">Диплом / Сертификат</option>
+            <option value="Жобалық жұмыс">Жобалық жұмыс</option>
+            <option value="Шығармашылық жұмыс">Шығармашылық жұмыс</option>
+            <option value="Практикалық жұмыс">Практикалық жұмыс</option>
+            <option value="Рефлексия">Рефлексия</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label id="lbl-port-val">Байланысты құндылық</label>
+          <select id="port-val"></select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label id="lbl-port-file">Файл тіркеу (PDF, фото, бейне сілтемесі немесе файл атауы)</label>
+          <input type="file" id="port-file">
+        </div>
+        <div class="form-group" style="display:flex; align-items:flex-end;">
+          <button class="btn" onclick="addPortfolioItem()" id="btn-add-port">Портфолиоға қосу және тексеруге жіберу</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="port-list-title">Сақталған портфолио материалдары</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Атауы</th>
+            <th>Санаты</th>
+            <th>Құндылық</th>
+            <th>Файл</th>
+            <th>Мәртебе</th>
+            <th>Әрекет</th>
+          </tr>
+        </thead>
+        <tbody id="port-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. НӘТИЖЕЛЕР ЖӘНЕ БАҒАЛАУ -->
+  <section id="sec-results" class="section">
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <h3 id="res-chart-title">Алты құндылық бойынша даму профилі</h3>
+        <canvas id="radarCanvas" width="380" height="300" style="max-width:100%; display:block; margin:10px auto;"></canvas>
+      </div>
+      <div class="card">
+        <h3 id="res-rubric-title">Педагогикалық бағалау (100 балдық шкала · 5 критерий × 0–20)</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;" id="res-no-gamification">Ескерту: Жүйеде ойын ұпайлары мен жұлдыздар жоқ — тек педагогикалық диагностика.</p>
+        <div id="rubric-breakdown"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 id="res-history-title">Бағалау тарихы және педагог ұсыныстары</h3>
+      <div id="eval-history"></div>
+    </div>
+  </section>
+
+  <!-- 8. ЖЕКЕ КАБИНЕТ -->
+  <section id="sec-profile" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3 id="prof-title">Білім алушының жеке профилі</h3>
+        <div class="form-group"><label>Аты-жөні (ФИО)</label><input type="text" id="prof-name"></div>
+        <div class="form-group"><label>Электрондық пошта</label><input type="email" id="prof-email"></div>
+        <div class="form-group"><label>Білім беру ұйымы</label><input type="text" id="prof-org"></div>
+        <div class="form-group"><label>Мамандығы</label><input type="text" id="prof-spec"></div>
+        <div class="form-group"><label>Тобы</label><input type="text" id="prof-group"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" onclick="saveProfile()">Деректерді сақтау</button>
+          <button class="btn btn-outline" onclick="alert('Құпиясөзді қалпына келтіру сілтемесі электрондық поштаға жіберілді (Firebase Auth).')">Құпиясөзді қалпына келтіру</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Бұлттық синхрондау (Web + MIT App Inventor API)</h3>
+        <p style="margin-bottom:12px;">Бір аккаунтпен веб-сайтта және Android қосымшасында жұмыс істеу күйі:</p>
+        <div style="background:#F8FAFC; padding:14px; border-radius:10px; border:1px solid var(--border); font-size:13px; line-height:1.7;">
+          <div>✅ <b>Авторизация:</b> Firebase Auth / Жергілікті шифрланған сессия</div>
+          <div>✅ <b>Деректер базасы:</b> Cloud Firestore + Offline LocalStorage</div>
+          <div>✅ <b>MIT App Inventor Endpoint:</b> <code>/api/v1/qundylyq-sync</code></div>
+          <div>✅ <b>Соңғы синхрондау:</b> <span id="sync-time">Жаңа ғана</span></div>
+        </div>
+        <button class="btn btn-navy" style="margin-top:14px;" onclick="exportBackupJSON()">Резервтік көшірме жүктеу (.JSON)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ПЕДАГОГ КАБИНЕТІ -->
+  <section id="sec-teacher" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Педагогтің бағалау панелі (5 критерий × 0–20 балл)</h3>
+        <div class="form-group">
+          <label>Білім алушы</label>
+          <input type="text" id="eval-student-name" readonly>
+        </div>
+        <div id="teacher-criteria-inputs"></div>
+        <div class="form-group">
+          <label>Педагогтің түсініктемесі және ұсыныстары</label>
+          <textarea id="eval-comment" rows="3" placeholder="Даму динамикасы бойынша пікір..."></textarea>
+        </div>
+        <button class="btn" onclick="saveEvaluation()">Бағалау нәтижесін бекіту (100 балдық шкала)</button>
+      </div>
+
+      <div class="card">
+        <h3>Білім алушылардың тапсырмаларына кері байланыс беру</h3>
+        <div id="teacher-submissions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ӘКІМШІ ПАНЕЛІ -->
+  <section id="sec-admin" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>Алты бекітілген құндылық сипаттамасын өңдеу</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Жетінші құндылық қосуға тыйым салынған. Тек бекітілген 6 құндылық өңделеді.</p>
+        <div class="form-group">
+          <label>Құндылықты таңдаңыз (1–6)</label>
+          <select id="admin-val-select" onchange="loadAdminValueForm()"></select>
+        </div>
+        <div class="form-group"><label>Анықтамасы (ҚАЗ)</label><textarea id="admin-val-def-kk" rows="2"></textarea></div>
+        <div class="form-group"><label>Мақсаты (ҚАЗ)</label><input type="text" id="admin-val-goal-kk"></div>
+        <div class="form-group"><label>Өмірдегі көрінісі (ҚАЗ)</label><input type="text" id="admin-val-life-kk"></div>
+        <button class="btn btn-gold" onclick="saveAdminValue()">Өзгерістерді сақтау</button>
+      </div>
+
+      <div class="card">
+        <h3>Жаңа жағдаяттық тапсырма қосу</h3>
+        <div class="form-group"><label>Тапсырма атауы</label><input type="text" id="new-task-title" placeholder="Мысалы: Академиялық адалдық"></div>
+        <div class="form-group"><label>Мамандық бағыты</label><input type="text" id="new-task-spec" placeholder="Барлық мамандықтар / IT / Педагогика"></div>
+        <div class="form-group"><label>Мақсаты</label><input type="text" id="new-task-goal"></div>
+        <div class="form-group"><label>Жағдаяттың сипаттамасы</label><textarea id="new-task-desc" rows="3"></textarea></div>
+        <button class="btn" onclick="adminAddTask()">Тапсырманы жариялау</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal for Value Details -->
+<div class="modal-backdrop" id="val-modal">
+  <div class="modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="modal-val-title" style="color:var(--navy);"></h3>
+      <button class="btn btn-outline" onclick="closeModal('val-modal')">✕</button>
+    </div>
+    <div id="modal-val-body" style="line-height:1.6; font-size:14px;"></div>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  kk: {
+    brandSub: "Бірыңғай білім беру платформасы",
+    slogan: "«Құндылықтан – кәсіби тұлғаға»",
+    nav: [
+      { id: "home", icon: "🏠", label: "1. Басты бет" },
+      { id: "values", icon: "💎", label: "2. Құндылықтар" },
+      { id: "lab", icon: "🔬", label: "3. Құндылықтар лабораториясы" },
+      { id: "tasks", icon: "🧭", label: "4. Тапсырмалар" },
+      { id: "prep", icon: "📚", label: "5. Алдын ала дайындық" },
+      { id: "portfolio", icon: "🗂️", label: "6. Электронды портфолио" },
+      { id: "results", icon: "📊", label: "7. Нәтижелер және бағалау" },
+      { id: "profile", icon: "👤", label: "8. Жеке кабинет" },
+      { id: "teacher", icon: "🎓", label: "9. Педагог кабинеті" },
+      { id: "admin", icon: "⚙️", label: "10. Әкімші панелі" }
+    ],
+    heroTitle: "QUNDYLYQ LAB — Ұлттық және кәсіби құндылықтар платформасы",
+    heroDesc: "Теориялық білімнен күнделікті тәжірибеге, нақты іс-әрекетке және нәтижені педагогикалық саралауға дейінгі бірыңғай цифрлық экожүйе.",
+    homeValuesHeading: "Алты бекітілген құндылық жүйесі",
+    moreBtn: "Толығырақ оқу →",
+    labStages: ["I кезең — БІЛІМ", "II кезең — ТӘЖІРИБЕ", "III кезең — ӘРЕКЕТ", "IV кезең — НӘТИЖЕНІ ТАЛДАУ"]
+  },
+  ru: {
+    brandSub: "Единая образовательная платформа",
+    slogan: "«От ценностей – к профессиональной личности»",
+    nav: [
+      { id: "home", icon: "🏠", label: "1. Главная страница" },
+      { id: "values", icon: "💎", label: "2. Ценности" },
+      { id: "lab", icon: "🔬", label: "3. Лаборатория ценностей" },
+      { id: "tasks", icon: "🧭", label: "4. Задания" },
+      { id: "prep", icon: "📚", label: "5. Предварительная подготовка" },
+      { id: "portfolio", icon: "🗂️", label: "6. Электронное портфолио" },
+      { id: "results", icon: "📊", label: "7. Результаты и оценивание" },
+      { id: "profile", icon: "👤", label: "8. Личный кабинет" },
+      { id: "teacher", icon: "🎓", label: "9. Кабинет педагога" },
+      { id: "admin", icon: "⚙️", label: "10. Панель администратора" }
+    ],
+    heroTitle: "QUNDYLYQ LAB — Единая цифровая платформа ценностей",
+    heroDesc: "Единая цифровая экосистема: от теоретического освоения 6 базовых ценностей до повседневной практики, проектов и педагогической диагностики.",
+    homeValuesHeading: "Система шести утверждённых ценностей",
+    moreBtn: "Подробнее →",
+    labStages: ["I этап — ЗНАНИЕ", "II этап — ОПЫТ", "III этап — ДЕЙСТВИЕ", "IV этап — АНАЛИЗ РЕЗУЛЬТАТА"]
+  }
+};
+
+const DEFAULT_STATE = {
+  lang: "kk",
+  role: "student",
+  activeSection: "home",
+  activeLabStage: 0,
+  profile: {
+    name: "Ахметов Диас Ерланұлы",
+    email: "dias.akhmetov@edu.kz",
+    org: "Астана жоғары политехникалық колледжі",
+    spec: "Ақпараттық жүйелер (IT)",
+    group: "ИС-24-1"
+  },
+  values: [
+    {
+      id: 1,
+      title_kk: "Тәуелсіздік және отаншылдық",
+      title_ru: "Независимость и патриотизм",
+      def_kk: "Ел егемендігін қадірлеу, мемлекеттік рәміздер мен ұлттық мүддені қорғау, Отанға адал қызмет ету.",
+      def_ru: "Уважение суверенитета страны, защита государственных символов и национальных интересов, преданное служение Родине.",
+      goal_kk: "Азаматтық бірегейлік пен елжандылық сананы қалыптастыру.",
+      goal_ru: "Формирование гражданской идентичности и патриотического сознания.",
+      life_kk: "Мемлекеттік тілді құрметтеу, ел дамуына өз мамандығы арқылы үлес қосу.",
+      life_ru: "Уважение государственного языка, вклад в развитие страны через свою профессию.",
+      task_kk: "«Менің мамандығымның Тәуелсіз Қазақстан дамуына қосар үлесі» тақырыбында шағын жоба әзірлеу.",
+      task_ru: "Разработать мини-проект на тему «Вклад моей профессии в развитие Независимого Казахстана»."
+    },
+    {
+      id: 2,
+      title_kk: "Бірлік және ынтымақ",
+      title_ru: "Единство и солидарность",
+      def_kk: "Қоғамдық келісімді сақтау, өзара сыйластық, командада бірлесіп нәтижеге жету.",
+      def_ru: "Сохранение общественного согласия, взаимоуважение, достижение общих результатов в команде.",
+      goal_kk: "Ынтымақтастық пен сындарлы коммуникация дағдыларын дамыту.",
+      goal_ru: "Развитие навыков сотрудничества и конструктивной коммуникации.",
+      life_kk: "Топтық жобаларда әріптестерді қолдау, мәдениетаралық сыйластық таныту.",
+      life_ru: "Поддержка коллег в командных проектах, проявление межкультурного уважения.",
+      task_kk: "Әртүрлі мамандық студенттерінен құралған топта ортақ әлеуметтік мәселені шешу.",
+      task_ru: "Решить общую социальную задачу в междисциплинарной студенческой группе."
+    },
+    {
+      id: 3,
+      title_kk: "Әділдік және жауапкершілік",
+      title_ru: "Справедливость и ответственность",
+      def_kk: "Адал шешім қабылдау, өз сөзі мен ісіне жауап беру, академиялық және кәсіби адалдық.",
+      def_ru: "Принятие честных решений, ответственность за слова и поступки, академическая и профессиональная честность.",
+      goal_kk: "Ішкі моральдық жауапкершілік пен әділдік қағидатын орнықтыру.",
+      goal_ru: "Утверждение принципов внутренней моральной ответственности и справедливости.",
+      life_kk: "Плагиатқа жол бермеу, уәдеде тұру, әділ бағалау.",
+      life_ru: "Недопущение плагиата, выполнение обещаний, справедливая оценка.",
+      task_kk: "Этикалық компас бөліміндегі кәсіби дилеммаға әділ шешім ұсыну.",
+      task_ru: "Предложить справедливое решение профессиональной дилеммы в разделе «Этический компас»."
+    },
+    {
+      id: 4,
+      title_kk: "Заң және тәртіп",
+      title_ru: "Закон и порядок",
+      def_kk: "Құқықтық нормаларды сақтау, ішкі тәртіп ережелеріне бағыну және құқықтық мәдениет.",
+      def_ru: "Соблюдение правовых норм, правил внутреннего распорядка и правовая культура.",
+      goal_kk: "Құқықтық сауаттылық пен тәртіптілік дағдыларын қалыптастыру.",
+      goal_ru: "Формирование правовой грамотности и дисциплинированности.",
+      life_kk: "Цифрлық қауіпсіздік ережелерін, авторлық құқықты және қоғамдық тәртіпті сақтау.",
+      life_ru: "Соблюдение правил цифровой безопасности, авторского права и общественного порядка.",
+      task_kk: "Кәсіби қызметтегі құқықтық тәуекелдерді талдау кейсін орындау.",
+      task_ru: "Выполнить кейс по анализу правовых рисков в профессиональной деятельности."
+    },
+    {
+      id: 5,
+      title_kk: "Еңбекқорлық және кәсіби біліктілік",
+      title_ru: "Трудолюбие и профессионализм",
+      def_kk: "Адал еңбекті бағалау, үздіксіз білім алу, өз ісінің шебері болуға ұмтылу.",
+      def_ru: "Уважение к честному труду, непрерывное обучение, стремление к мастерству в своём деле.",
+      goal_kk: "Еңбек мәдениеті мен кәсіби құзыреттілікті шыңдау.",
+      goal_ru: "Совершенствование культуры труда и профессиональных компетенций.",
+      life_kk: "Тапсырмаларды сапалы әрі уақытылы орындау, кәсіби дағдыларды жетілдіру.",
+      life_ru: "Качественное и своевременное выполнение задач, развитие профессиональных навыков.",
+      task_kk: "Өз мамандығыңыз бойынша нақты практикалық өнім немесе шешім дайындап, портфолиоға жүктеу.",
+      task_ru: "Подготовить практический продукт по своей специальности и загрузить в портфолио."
+    },
+    {
+      id: 6,
+      title_kk: "Жасампаздық және жаңашылдық",
+      title_ru: "Созидание и новаторство",
+      def_kk: "Сыни және шығармашылық ойлау, жаңа идеялар ұсыну, қоғамға пайдалы инновациялар жасау.",
+      def_ru: "Критическое и креативное мышление, генерация новых идей, создание полезных обществу инноваций.",
+      goal_kk: "Зерттеушілік және жасампаздық әлеуетті ашу.",
+      goal_ru: "Раскрытие исследовательского и созидательного потенциала.",
+      life_kk: "Оқу мен өндірісте тиімді цифрлық немесе шығармашылық шешімдер енгізу.",
+      life_ru: "Внедрение эффективных цифровых или творческих решений в учёбе и производстве.",
+      task_kk: "Колледж немесе қала инфрақұрылымын жақсартуға арналған жаңашыл идея ұсыну.",
+      task_ru: "Предложить новаторскую идею по улучшению инфраструктуры колледжа или города."
+    }
+  ],
+  labProgress: {
+    stage1Done: true,
+    diagScore: "85%",
+    stage2Notes: "Командалық кейс талқыланды.",
+    stage3Project: "Эко-мониторинг еріктілер бастамасы",
+    stage4Reflection: "Құндылықтарды күнделікті оқу мен тәжірибеде жүйелі қолдануды үйрендім."
+  },
+  tasks: [
+    {
+      id: 101,
+      title: "Ақпараттық қауіпсіздік және деректер құпиялылығы",
+      spec: "IT және техникалық мамандықтар",
+      goal: "Заң мен тәртіп, әділдік және жауапкершілік құндылықтарын қолдану.",
+      desc: "Практика кезінде пайдаланушылардың жеке деректері қорғалмаған күйде тұрғанын байқадыңыз. Жоба мерзімі таяп қалды. Не істейсіз?",
+      answer: "Бірінші кезекте жетекшіге хабарлап, деректерді шифрлауды енгіземін, себебі пайдаланушы қауіпсіздігі заң талабы.",
+      feedback: "Өте дұрыс кәсіби ұстаным! Заң мен жауапкершілік қағидаты нақты негізделген."
+    },
+    {
+      id: 102,
+      title: "Топтық жобадағы еңбек үлесін әділ бөлу",
+      spec: "Педагогика және білім беру",
+      goal: "Бірлік және ынтымақ, еңбекқорлық құндылықтарын нығайту.",
+      desc: "Топтағы бір қатысушы тапсырманы орындамай, ортақ баға алуды күтуде. Команда ішіндегі ахуалды бұзбай мәселені қалай шешесіз?",
+      answer: "",
+      feedback: ""
+    }
+  ],
+  prepTopics: [
+    { id: 1, title: "Кәсіби этика және еңбек мәдениеті", summary: "Қазіргі еңбек нарығындағы кәсіби жауапкершілік пен стандарттар.", done: true },
+    { id: 2, title: "Цифрлық қоғамдағы құқықтық тәртіп", summary: "Авторлық құқық, кибергигиена және азаматтық жауапкершілік.", done: false }
+  ],
+  portfolio: [
+    { id: 1, name: "«Жас өнертапқыш» байқауы дипломы", cat: "Диплом / Сертификат", val: "Жасампаздық және жаңашылдық", file: "diplom_2026.pdf", status: "Тексерілді" },
+    { id: 2, name: "Қайырымдылық акциясы фотоесебі", cat: "Практикалық жұмыс", val: "Бірлік және ынтымақ", file: "volunteers_team.jpg", status: "Қаралуда" }
+  ],
+  criteriaNames: [
+    "1. Құндылықтарды теориялық меңгеруі (Білім)",
+    "2. Кәсіби жағдаяттарды талдау және этикалық шешім (Тәжірибе)",
+    "3. Практикалық іс-әрекет және әлеуметтік белсенділік (Әрекет)",
+    "4. Еңбек тәртібі, жауапкершілік және портфолио сапасы",
+    "5. Өзіндік рефлексия және тұлғалық даму динамикасы"
+  ],
+  evaluation: {
+    scores: [18, 17, 16, 18, 17],
+    comment: "Білім алушы алты құндылықты тәжірибемен ұштастыра біледі. Портфолио материалдары жүйелі жинақталған.",
+    date: "2026-12-01"
+  },
+  valueScores: [88, 84, 90, 82, 87, 85]
+};
+
+let state = JSON.parse(localStorage.getItem("qundylyq_lab_state")) || DEFAULT_STATE;
+function saveState() {
+  localStorage.setItem("qundylyq_lab_state", JSON.stringify(state));
+  document.getElementById("sync-time").textContent = new Date().toLocaleTimeString();
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  document.getElementById("btn-kk").classList.toggle("active", lang === "kk");
+  document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+  saveState();
+  renderAll();
+}
+
+function switchRole(role) {
+  state.role = role;
+  saveState();
+  renderAll();
+  if (role === "teacher") navigate("teacher");
+  if (role === "admin") navigate("admin");
+}
+
+function navigate(secId) {
+  state.activeSection = secId;
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  document.getElementById("sec-" + secId).classList.add("active");
+  document.getElementById("sidebar").classList.remove("open");
+  saveState();
+  renderNav();
+  if (secId === "results") drawRadar();
+}
+
+function renderNav() {
+  const t = I18N[state.lang];
+  document.getElementById("brand-sub").textContent = t.brandSub;
+  document.getElementById("slogan-text").textContent = t.slogan;
+  const ul = document.getElementById("nav-list");
+  ul.innerHTML = "";
+  t.nav.forEach(item => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button class="nav-btn ${state.activeSection === item.id ? 'active' : ''}" onclick="navigate('${item.id}')">${item.icon} ${item.label}</button>`;
+    ul.appendChild(li);
+  });
+}
+
+function renderHome() {
+  const t = I18N[state.lang];
+  const isKk = state.lang === "kk";
+  document.getElementById("hero-title").textContent = t.heroTitle;
+  document.getElementById("hero-desc").textContent = t.heroDesc;
+  document.getElementById("home-values-heading").textContent = t.homeValuesHeading;
+
+  const totalScore = state.evaluation.scores.reduce((a, b) => a + b, 0);
+  const doneTasks = state.tasks.filter(x => x.answer && x.answer.trim().length > 0).length;
+
+  document.getElementById("home-kpis").innerHTML = `
+    <div class="card"><span class="tag">Лаборатория</span><h3 style="font-size:26px; margin-top:8px;">4 / 4</h3><p>${isKk ? "Педагогикалық кезең белсенді" : "Педагогических этапа активны"}</p></div>
+    <div class="card"><span class="tag tag-gold">Бағалау (100 балл)</span><h3 style="font-size:26px; margin-top:8px;">${totalScore} / 100</h3><p>${isKk ? "Педагог диагностикасы" : "Педагогическая диагностика"}</p></div>
+    <div class="card"><span class="tag tag-navy">Портфолио</span><h3 style="font-size:26px; margin-top:8px;">${state.portfolio.length}</h3><p>${isKk ? "Жүктелген материалдар" : "Загруженных материалов"}</p></div>
+    <div class="card"><span class="tag">Тапсырмалар</span><h3 style="font-size:26px; margin-top:8px;">${doneTasks} / ${state.tasks.length}</h3><p>${isKk ? "Орындалған кейстер" : "Выполненных кейсов"}</p></div>
+  `;
+
+  const grid = document.getElementById("home-values-grid");
+  grid.innerHTML = state.values.map(v => `
+    <div class="card">
+      <span class="tag tag-navy">#${v.id}</span>
+      <h3 style="margin-top:8px;">${isKk ? v.title_kk : v.title_ru}</h3>
+      <p style="margin-bottom:12px;">${isKk ? v.def_kk : v.def_ru}</p>
+      <button class="btn btn-outline" onclick="openValueModal(${v.id})">${t.moreBtn}</button>
+    </div>
+  `).join("");
+}
+
+function renderValuesPage() {
+  const isKk = state.lang === "kk";
+  document.getElementById("values-detail-grid").innerHTML = state.values.map(v => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag">Құндылық #${v.id}</span>
+        <button class="btn btn-outline" onclick="navigate('lab')">Лабораторияға өту →</button>
+      </div>
+      <h3 style="margin-top:10px; font-size:19px;">${isKk ? v.title_kk : v.title_ru}</h3>
+      <p style="margin-top:8px;"><b>${isKk ? "Анықтамасы:" : "Определение:"}</b> ${isKk ? v.def_kk : v.def_ru}</p>
+      <p style="margin-top:6px;"><b>${isKk ? "Мақсаты:" : "Цель:"}</b> ${isKk ? v.goal_kk : v.goal_ru}</p>
+      <p style="margin-top:6px;"><b>${isKk ? "Өмірдегі көрінісі:" : "Проявление в жизни:"}</b> ${isKk ? v.life_kk : v.life_ru}</p>
+      <div style="margin-top:10px; padding:10px; background:#F8FAFC; border-radius:8px; border-left:3px solid var(--gold);">
+        <b>${isKk ? "Практикалық тапсырма:" : "Практическое задание:"}</b> ${isKk ? v.task_kk : v.task_ru}
+      </div>
+    </div>
+  `).join("");
+}
+
+function openValueModal(id) {
+  const v = state.values.find(x => x.id === id);
+  const isKk = state.lang === "kk";
+  document.getElementById("modal-val-title").textContent = `${v.id}. ${isKk ? v.title_kk : v.title_ru}`;
+  document.getElementById("modal-val-body").innerHTML = `
+    <p><b>Анықтамасы:</b> ${isKk ? v.def_kk : v.def_ru}</p><br>
+    <p><b>Мақсаты:</b> ${isKk ? v.goal_kk : v.goal_ru}</p><br>
+    <p><b>Өмірдегі көрінісі:</b> ${isKk ? v.life_kk : v.life_ru}</p><br>
+    <p><b>Практикалық тапсырма:</b> ${isKk ? v.task_kk : v.task_ru}</p>
+  `;
+  document.getElementById("val-modal").classList.add("open");
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+function renderLab() {
+  const stages = I18N[state.lang].labStages;
+  document.getElementById("lab-tabs").innerHTML = stages.map((st, idx) => `
+    <button class="tab-btn ${state.activeLabStage === idx ? 'active' : ''}" onclick="state.activeLabStage=${idx}; renderLab();">${st}</button>
+  `).join("");
+
+  const box = document.getElementById("lab-content");
+  const idx = state.activeLabStage;
+
+  if (idx === 0) {
+    box.innerHTML = `
+      <div class="card">
+        <h3>I кезең — БІЛІМ (Теориялық материалдар және бастапқы диагностика)</h3>
+        <p style="margin-bottom:14px;">Мақсаты: білім алушының алты құндылық туралы түсінігін қалыптастыру.</p>
+        <div class="grid-2">
+          <div style="padding:14px; background:#F8FAFC; border-radius:10px;">
+            <h4>📺 Бейнесабақтар мен теория</h4>
+            <p style="margin:8px 0;">6 құндылықтың ұлттық және кәсіби негіздері бойынша интерактивті дәріс конспектісі.</p>
+            <button class="btn btn-navy" onclick="alert('Бейнесабақ модулі ашылды!')">Бейнесабақты қарау</button>
+          </div>
+          <div style="padding:14px; background:#F8FAFC; border-radius:10px;">
+            <h4>📝 Бастапқы диагностика және тақырыптық тест</h4>
+            <p style="margin:8px 0;">Ағымдағы нәтиже: <b>${state.labProgress.diagScore}</b></p>
+            <button class="btn" onclick="state.labProgress.diagScore='92%'; saveState(); renderLab(); alert('Диагностика сәтті өтті! Нәтиже жеке кабинетке сақталды.');">Тестті тапсыру</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (idx === 1) {
+    box.innerHTML = `
+      <div class="card">
+        <h3>II кезең — ТӘЖІРИБЕ (Кәсіби жағдаяттарды талдау және топтық жұмыс)</h3>
+        <p style="margin-bottom:12px;">Мақсаты: құндылықтарды өмірлік және кәсіби жағдайларда түсіну.</p>
+        <div class="form-group">
+          <label>Топтық талқылау және шығармашылық идеялар жазбасы:</label>
+          <textarea id="lab2-input" rows="3">${state.labProgress.stage2Notes}</textarea>
+        </div>
+        <button class="btn" onclick="state.labProgress.stage2Notes=document.getElementById('lab2-input').value; saveState(); alert('Тәжірибе кезеңінің нәтижесі сақталды!');">Нәтижені сақтау</button>
+      </div>`;
+  } else if (idx === 2) {
+    box.innerHTML = `
+      <div class="card">
+        <h3>III кезең — ӘРЕКЕТ (Жобалық жұмыстар және әлеуметтік бастамалар)</h3>
+        <p style="margin-bottom:12px;">Мақсаты: құндылықтарды нақты іс-әрекет арқылы қалыптастыру.</p>
+        <div class="form-group">
+          <label>Жеке немесе топтық жоба атауы:</label>
+          <input type="text" id="lab3-input" value="${state.labProgress.stage3Project}">
+        </div>
+        <button class="btn" onclick="state.labProgress.stage3Project=document.getElementById('lab3-input').value; saveState(); navigate('portfolio');">Жобаны сақтау және портфолиоға фото/бейне жүктеу →</button>
+      </div>`;
+  } else {
+    box.innerHTML = `
+      <div class="card">
+        <h3>IV кезең — НӘТИЖЕНІ ТАЛДАУ (Рефлексия, өзіндік бағалау, портфолионы қорғау)</h3>
+        <p style="margin-bottom:12px;">Мақсаты: білім алушының даму нәтижесін саралау.</p>
+        <div class="form-group">
+          <label>Өзіндік рефлексия:</label>
+          <textarea id="lab4-input" rows="3">${state.labProgress.stage4Reflection}</textarea>
+        </div>
+        <button class="btn" onclick="state.labProgress.stage4Reflection=document.getElementById('lab4-input').value; saveState(); alert('Рефлексия жеке кабинетке сақталды!');">Рефлексияны сақтау</button>
+      </div>`;
+  }
+}
+
+function renderCompassScenario() {
+  const spec = document.getElementById("compass-spec").value;
+  const scenarios = {
+    it: "<b>IT жағдаяты:</b> Тапсырыс беруші бағдарлама кодына пайдаланушылардың келісімінсіз дерек жинайтын модуль қосуды сұрады. Құндылықтар: <i>Заң және тәртіп, Әділдік</i>.",
+    ped: "<b>Педагогикалық жағдаят:</b> Практика кезінде екі оқушы арасында жанжал туындады. Екі тарапты да әділ тыңдап, татуластыру қажет. Құндылықтар: <i>Бірлік және ынтымақ, Әділдік</i>.",
+    art: "<b>Шығармашылық жағдаят:</b> Жобаны тез тапсыру үшін интернеттегі дайын дизайн элементтерін автор рұқсатынсыз пайдалану ұсынылды. Құндылықтар: <i>Жасампаздық, Адалдық</i>.",
+    gen: "<b>Қоғамдық жағдаят:</b> Колледж аумағындағы экологиялық сенбілікке топ мүшелерінің белсенділігі төмен. Құндылықтар: <i>Отаншылдық, Еңбекқорлық</i>."
+  };
+  document.getElementById("compass-box").innerHTML = scenarios[spec];
+}
+
+function renderTasks() {
+  renderCompassScenario();
+  const sel = document.getElementById("task-select");
+  sel.innerHTML = state.tasks.map(t => `<option value="${t.id}">${t.title}</option>`).join("");
+
+  document.getElementById("tasks-list").innerHTML = state.tasks.map(t => `
+    <div style="padding:14px; border:1px solid var(--border); border-radius:10px; margin-top:12px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <h4>${t.title}</h4>
+        <span class="tag tag-navy">${t.spec}</span>
+      </div>
+      <p style="margin-top:6px;"><b>Мақсаты:</b> ${t.goal}</p>
+      <p style="margin-top:4px;"><b>Жағдаят:</b> ${t.desc}</p>
+      ${t.answer ? `<div style="margin-top:8px; padding:10px; background:#F0FDF4; border-radius:8px;"><b>Білім алушы жауабы:</b> ${t.answer}</div>` : `<p style="margin-top:8px; color:var(--muted);"><i>Жауап әлі жіберілмеген</i></p>`}
+      ${t.feedback ? `<div style="margin-top:6px; padding:10px; background:#FEF3C7; border-radius:8px;"><b>Педагог кері байланысы:</b> ${t.feedback}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+function submitTaskAnswer() {
+  const id = Number(document.getElementById("task-select").value);
+  const ans = document.getElementById("task-answer").value.trim();
+  if (!ans) return alert("Жауап мәтінін енгізіңіз!");
+  const task = state.tasks.find(x => x.id === id);
+  task.answer = ans;
+  document.getElementById("task-answer").value = "";
+  saveState();
+  renderAll();
+  alert("Жауабыңыз педагогке тексеруге жіберілді!");
+}
+
+function renderPrep() {
+  document.getElementById("btn-add-prep").style.display = (state.role === "teacher" || state.role === "admin") ? "inline-flex" : "none";
+  document.getElementById("prep-grid").innerHTML = state.prepTopics.map(p => `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between;">
+        <span class="tag ${p.done ? '' : 'tag-gold'}">${p.done ? 'Орындалды' : 'Алдағы тақырып'}</span>
+      </div>
+      <h3 style="margin-top:10px;">${p.title}</h3>
+      <p style="margin:8px 0 12px;">${p.summary}</p>
+      <button class="btn ${p.done ? 'btn-outline' : ''}" onclick="togglePrep(${p.id})">${p.done ? 'Қайта қарау' : 'Өзін-өзі тексеруді аяқтау'}</button>
+    </div>
+  `).join("");
+}
+function togglePrep(id) {
+  const p = state.prepTopics.find(x => x.id === id);
+  p.done = !p.done;
+  saveState();
+  renderPrep();
+}
+function openPrepModal() {
+  const title = prompt("Жаңа тақырып атауы:");
+  if (!title) return;
+  const summary = prompt("Қысқаша конспект:") || "Теориялық материал және өзін-өзі тексеру сұрақтары.";
+  state.prepTopics.push({ id: Date.now(), title, summary, done: false });
+  saveState();
+  renderPrep();
+}
+
+function renderPortfolio() {
+  document.getElementById("port-val").innerHTML = state.values.map(v => `<option value="${v.title_kk}">${v.title_kk}</option>`).join("");
+  document.getElementById("port-tbody").innerHTML = state.portfolio.map(item => `
+    <tr>
+      <td><b>${item.name}</b></td>
+      <td>${item.cat}</td>
+      <td><span class="tag tag-navy">${item.val}</span></td>
+      <td>${item.file}</td>
+      <td><span class="tag">${item.status}</span></td>
+      <td><button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deletePortfolio(${item.id})">Жою</button></td>
+    </tr>
+  `).join("");
+}
+
+function addPortfolioItem() {
+  const name = document.getElementById("port-name").value.trim();
+  const cat = document.getElementById("port-cat").value;
+  const val = document.getElementById("port-val").value;
+  const fileInput = document.getElementById("port-file");
+  const fileName = fileInput.files[0] ? fileInput.files[0].name : "material_attachment.pdf";
+  if (!name) return alert("Материал атауын жазыңыз!");
+  state.portfolio.push({ id: Date.now(), name, cat, val, file: fileName, status: "Педагогке жіберілді" });
+  document.getElementById("port-name").value = "";
+  saveState();
+  renderAll();
+}
+
+function deletePortfolio(id) {
+  state.portfolio = state.portfolio.filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+function renderResults() {
+  const total = state.evaluation.scores.reduce((a, b) => a + b, 0);
+  document.getElementById("rubric-breakdown").innerHTML = state.criteriaNames.map((c, i) => `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px;">
+        <span>${c}</span><b>${state.evaluation.scores[i]} / 20</b>
+      </div>
+      <div class="progress-wrap"><div class="progress-fill" style="width:${(state.evaluation.scores[i]/20)*100}%"></div></div>
+    </div>
+  `).join("") + `<div style="margin-top:12px; font-size:16px; color:var(--navy);"><b>Жалпы нәтиже: ${total} / 100 балл</b></div>`;
+
+  document.getElementById("eval-history").innerHTML = `
+    <div style="padding:14px; background:#F8FAFC; border-radius:10px; border:1px solid var(--border);">
+      <div><b>Бағалау күні:</b> ${state.evaluation.date} · <b>Жалпы көрсеткіш:</b> ${total}/100</div>
+      <p style="margin-top:8px;"><b>Педагогтің түсініктемесі мен ұсыныстары:</b> ${state.evaluation.comment}</p>
+    </div>
+  `;
+  drawRadar();
+}
+
+function drawRadar() {
+  const canvas = document.getElementById("radarCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2, r = 95;
+  const labels = ["Тәуелсіздік", "Бірлік", "Әділдік", "Заң", "Еңбекқорлық", "Жасампаздық"];
+
+  // Web rings
+  ctx.strokeStyle = "#CBD5E1";
+  for (let ring = 1; ring <= 4; ring++) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const ang = (Math.PI / 3) * i - Math.PI / 2;
+      const rr = (r / 4) * ring;
+      const x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  state.valueScores.forEach((val, i) => {
+    const ang = (Math.PI / 3) * i - Math.PI / 2;
+    const rr = (val / 100) * r;
+    const x = cx + rr * Math.cos(ang), y = cy + rr * Math.sin(ang);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = "rgba(13, 148, 136, 0.25)";
+  ctx.fill();
+  ctx.strokeStyle = "#0D9488";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Labels
+  ctx.fillStyle = "#0B1F3A";
+  ctx.font = "bold 12px sans-serif";
+  labels.forEach((lbl, i) => {
+    const ang = (Math.PI / 3) * i - Math.PI / 2;
+    const x = cx + (r + 26) * Math.cos(ang) - 28;
+    const y = cy + (r + 18) * Math.sin(ang) + 4;
+    ctx.fillText(lbl, x, y);
+  });
+}
+
+function renderProfile() {
+  document.getElementById("prof-name").value = state.profile.name;
+  document.getElementById("prof-email").value = state.profile.email;
+  document.getElementById("prof-org").value = state.profile.org;
+  document.getElementById("prof-spec").value = state.profile.spec;
+  document.getElementById("prof-group").value = state.profile.group;
+}
+
+function saveProfile() {
+  state.profile.name = document.getElementById("prof-name").value;
+  state.profile.email = document.getElementById("prof-email").value;
+  state.profile.org = document.getElementById("prof-org").value;
+  state.profile.spec = document.getElementById("prof-spec").value;
+  state.profile.group = document.getElementById("prof-group").value;
+  saveState();
+  renderAll();
+  alert("Жеке кабинет деректері сақталды!");
+}
+
+function exportBackupJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "qundylyq_lab_backup.json";
+  a.click();
+}
+
+function renderTeacher() {
+  document.getElementById("eval-student-name").value = `${state.profile.name} (${state.profile.group})`;
+  document.getElementById("teacher-criteria-inputs").innerHTML = state.criteriaNames.map((c, i) => `
+    <div class="form-group">
+      <label>${c} (0–20)</label>
+      <input type="number" min="0" max="20" id="crit-in-${i}" value="${state.evaluation.scores[i]}">
+    </div>
+  `).join("");
+  document.getElementById("eval-comment").value = state.evaluation.comment;
+
+  document.getElementById("teacher-submissions").innerHTML = state.tasks.map(t => `
+    <div style="padding:12px; border:1px solid var(--border); border-radius:9px; margin-bottom:10px;">
+      <b>${t.title}</b>
+      <p style="font-size:13px; margin:6px 0;">Жауап: ${t.answer || "Әлі жауап жоқ"}</p>
+      <input type="text" id="fb-in-${t.id}" value="${t.feedback || ''}" placeholder="Кері байланыс жазу..." style="width:100%; margin-bottom:6px;">
+      <button class="btn btn-navy" style="padding:6px 12px; font-size:13px;" onclick="saveTaskFeedback(${t.id})">Кері байланысты сақтау</button>
+    </div>
+  `).join("");
+}
+
+function saveEvaluation() {
+  for (let i = 0; i < 5; i++) {
+    let val = Number(document.getElementById("crit-in-" + i).value);
+    val = Math.max(0, Math.min(20, val));
+    state.evaluation.scores[i] = val;
+  }
+  state.evaluation.comment = document.getElementById("eval-comment").value;
+  state.evaluation.date = new Date().toISOString().slice(0, 10);
+  saveState();
+  renderAll();
+  alert("100 балдық педагогикалық бағалау сақталды!");
+}
+
+function saveTaskFeedback(id) {
+  const t = state.tasks.find(x => x.id === id);
+  t.feedback = document.getElementById("fb-in-" + id).value;
+  saveState();
+  renderAll();
+  alert("Кері байланыс білім алушыға жіберілді!");
+}
+
+function renderAdmin() {
+  const sel = document.getElementById("admin-val-select");
+  sel.innerHTML = state.values.map(v => `<option value="${v.id}">${v.id}. ${v.title_kk}</option>`).join("");
+  loadAdminValueForm();
+}
+
+function loadAdminValueForm() {
+  const id = Number(document.getElementById("admin-val-select").value);
+  const v = state.values.find(x => x.id === id);
+  document.getElementById("admin-val-def-kk").value = v.def_kk;
+  document.getElementById("admin-val-goal-kk").value = v.goal_kk;
+  document.getElementById("admin-val-life-kk").value = v.life_kk;
+}
+
+function saveAdminValue() {
+  const id = Number(document.getElementById("admin-val-select").value);
+  const v = state.values.find(x => x.id === id);
+  v.def_kk = document.getElementById("admin-val-def-kk").value;
+  v.goal_kk = document.getElementById("admin-val-goal-kk").value;
+  v.life_kk = document.getElementById("admin-val-life-kk").value;
+  saveState();
+  renderAll();
+  alert("Құндылық сипаттамасы жаңартылды!");
+}
+
+function adminAddTask() {
+  const title = document.getElementById("new-task-title").value.trim();
+  const spec = document.getElementById("new-task-spec").value.trim() || "Барлық мамандықтар";
+  const goal = document.getElementById("new-task-goal").value.trim();
+  const desc = document.getElementById("new-task-desc").value.trim();
+  if (!title || !desc) return alert("Тапсырма атауы мен жағдаят сипаттамасын толтырыңыз!");
+  state.tasks.push({ id: Date.now(), title, spec, goal, desc, answer: "", feedback: "" });
+  document.getElementById("new-task-title").value = "";
+  document.getElementById("new-task-goal").value = "";
+  document.getElementById("new-task-desc").value = "";
+  saveState();
+  renderAll();
+  alert("Жаңа тапсырма барлық білім алушыларға қосылды!");
+}
+
+function renderAll() {
+  renderNav();
+  renderHome();
+  renderValuesPage();
+  renderLab();
+  renderTasks();
+  renderPrep();
+  renderPortfolio();
+  renderResults();
+  renderProfile();
+  renderTeacher();
+  renderAdmin();
+}
+
+renderAll();
+</script>
+</body>
+</html>
