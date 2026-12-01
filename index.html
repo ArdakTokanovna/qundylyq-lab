@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUNDYLYQ LAB — 4-кезеңдік педагогикалық платформа</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #061324;
+      border-color: var(--accent);
+    }
+
+    .steps-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .steps-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .step-tab {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .step-tab:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .step-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .step-num {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .step-title-short {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .step-status-dot {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .step-tab.completed .step-status-dot {
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+    }
+
+    .panel p.desc {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+    }
+
+    .tasks {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .tasks h3 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .tasks ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tasks li {
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #051222;
+      border-color: var(--accent);
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--accent-2);
+      color: #86efac;
+    }
+
+    .video-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .video-box.open {
+      display: block;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .progress-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>QUNDYLYQ LAB</h1>
+        <p id="subtitle">Рухани және ұлттық құндылықтарға арналған 4 кезеңдік зертхана</p>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-kk" class="lang-btn active" onclick="setLang('kk')">ҚАЗ</button>
+        <button id="btn-ru" class="lang-btn" onclick="setLang('ru')">РУС</button>
+      </div>
+    </header>
+
+    <nav class="steps-nav" id="stepsNav"></nav>
+
+    <main class="panel" id="stepPanel">
+      <h2 id="panelTitle"></h2>
+      <p class="desc" id="panelDesc"></p>
+
+      <div class="tasks">
+        <h3 id="tasksHeading"></h3>
+        <ul id="tasksList"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="toggleVideoBtn" onclick="toggleVideo()"></button>
+        <button class="btn" id="completeStepBtn" onclick="toggleCompleteCurrent()"></button>
+        <button class="btn" id="nextStepBtn" onclick="goNextStep()"></button>
+      </div>
+
+      <div class="video-box" id="videoPlayerBox">
+        <div class="video-wrapper">
+          <iframe
+            id="ytIframe"
+            src=""
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="progress-footer">
+        <span id="progressText"></span>
+        <button class="btn" id="resetBtn" onclick="resetProgress()"></button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const VIDEO_IDS = {
+      kk: "2ggg0-wLrwU",
+      ru: "fLt_fA8tjU8"
+    };
+
+    const STORAGE_KEY = "qundylyq_lab_progress_v1";
+
+    const CONTENT = {
+      kk: {
+        subtitle: "Рухани және ұлттық құндылықтарға арналған 4 кезеңдік зертхана",
+        stepPrefix: "Кезең",
+        completedLabel: "Аяқталды",
+        notCompletedLabel: "Өтілмеген",
+        tasksHeading: "Кезең тапсырмалары",
+        openVideo: "Бейнесабақты қарау",
+        closeVideo: "Бейнесабақты жабу",
+        markDone: "Кезеңді аяқталды деп белгілеу",
+        unmarkDone: "Белгіні алып тастау",
+        nextStep: "Келесі кезең →",
+        resetProgress: "Прогресті тазарту",
+        progressSummary: (done, total) => `Орындалған кезеңдер: ${done} / ${total}`,
+        steps: [
+          {
+            short: "Құндылық негізі",
+            title: "1-кезең: Құндылықтардың мәні мен бастауы",
+            desc: "Адам өміріндегі рухани және ұлттық құндылықтардың орнын түсіну, әдеп пен сыйластықтың маңызын талдау.",
+            tasks: [
+              "Бейнесабақты қарап, түйінді ойды дәптерге немесе жазбаға түсіріңіз.",
+              "Күнделікті өмірде жиі кездесетін 3 құндылықты атап өтіңіз.",
+              "Құндылықтың сөзбен емес, іспен қалай көрінетінін ойланыңыз."
+            ]
+          },
+          {
+            short: "Отбасы мен ұрпақ",
+            title: "2-кезең: Отбасы тәрбиесі және ұрпақ сабақтастығы",
+            desc: "Үлкенге құрмет, кішіге ізет, отбасылық дәстүрлер мен мәдени жадының сақталу жолдарын қарастыру.",
+            tasks: [
+              "Отбасыңызда сақталған бір игі дәстүрді еске түсіріңіз.",
+              "Аға буын өкілімен әңгімелесіп, өмірлік кеңес жазып алыңыз.",
+              "Отбасылық құндылықтарды нығайтудың 2 нақты қадамын ұсыныңыз."
+            ]
+          },
+          {
+            short: "Қоғам мен әдеп",
+            title: "3-кезең: Қоғамдық жауапкершілік және мәдени орта",
+            desc: "Ұжымдағы сыйластық, адалдық, көмек көрсету және цифрлық/әлеуметтік ортадағы әдеп қағидаларын бекіту.",
+            tasks: [
+              "Сыныпта немесе ұжымда туындауы мүмкін пікірталас жағдайын талдаңыз.",
+              "Қиын сәтте қолдау көрсетудің тиімді тәсілін анықтаңыз.",
+              "Өзіңізге бір апталық жеке әдеп қағидатын қабылдаңыз."
+            ]
+          },
+          {
+            short: "Тәжірибелік қорытынды",
+            title: "4-кезең: Тәжірибелік жоба және рефлексия",
+            desc: "Өтілген барлық кезеңді қорытындылап, құндылықтарға негізделген шағын жоба немесе күнделікті әдет қалыптастыру.",
+            tasks: [
+              "4 кезең бойынша ең маңызды 3 қорытындыны жинақтаңыз.",
+              "Алдағы айға арналған жеке даму жоспарын құрыңыз.",
+              "Нәтижелеріңізді оқушылармен немесе әріптестермен бөлісуге дайындаңыз."
+            ]
+          }
+        ]
+      },
+      ru: {
+        subtitle: "Четырёхэтапная педагогическая лаборатория духовных и национальных ценностей",
+        stepPrefix: "Этап",
+        completedLabel: "Завершён",
+        notCompletedLabel: "Не пройден",
+        tasksHeading: "Задания этапа",
+        openVideo: "Смотреть видеоурок",
+        closeVideo: "Скрыть видеоурок",
+        markDone: "Отметить этап как пройденный",
+        unmarkDone: "Снять отметку прохождения",
+        nextStep: "Следующий этап →",
+        resetProgress: "Сбросить прогресс",
+        progressSummary: (done, total) => `Пройдено этапов: ${done} из ${total}`,
+        steps: [
+          {
+            short: "Основы ценностей",
+            title: "Этап 1: Смысл и истоки ценностей",
+            desc: "Осмысление роли духовных и культурных ценностей в жизни человека, значение уважения, этики и нравственного выбора.",
+            tasks: [
+              "Посмотрите видеоурок и зафиксируйте главную мысль.",
+              "Выделите 3 значимые ценности, которые важны в повседневной жизни.",
+              "Подумайте, как ценность проявляется в реальных поступках."
+            ]
+          },
+          {
+            short: "Семья и преемственность",
+            title: "Этап 2: Семейное воспитание и связь поколений",
+            desc: "Уважение к старшим, бережное отношение к семейным традициям, культуре и исторической памяти.",
+            tasks: [
+              "Вспомните добрую традицию или семейный принцип вашей семьи.",
+              "Поговорите со старшими и отметьте важный жизненный совет.",
+              "Сформулируйте 2 конкретных шага для укрепления взаимопонимания."
+            ]
+          },
+          {
+            short: "Общество и этика",
+            title: "Этап 3: Ответственность в обществе и среде",
+            desc: "Формирование культуры диалога, честности, взаимопомощи и этичного поведения в коллективе и цифровой среде.",
+            tasks: [
+              "Разберите учебную или жизненную ситуацию, требующую такта и честности.",
+              "Определите способы поддержки товарищей в сложной ситуации.",
+              "Выберите личное правило этичного поведения на ближайшую неделю."
+            ]
+          },
+          {
+            short: "Итог и практика",
+            title: "Этап 4: Практический итог и рефлексия",
+            desc: "Обобщение пройденных этапов и перевод ценностных ориентиров в регулярную практику и мини-проект.",
+            tasks: [
+              "Подведите итог по всем 4 этапам и выделите 3 главных вывода.",
+              "Составьте небольшой план полезных привычек на ближайший месяц.",
+              "Подготовьте короткую рефлексию для обсуждения в группе или классе."
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentLang = "kk";
+    let currentStep = 0;
+    let completedSteps = loadProgress();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(completedSteps));
+      } catch (e) {}
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("btn-kk").classList.toggle("active", lang === "kk");
+      document.getElementById("btn-ru").classList.toggle("active", lang === "ru");
+
+      const videoBox = document.getElementById("videoPlayerBox");
+      if (videoBox.classList.contains("open")) {
+        updateIframeSrc();
+      }
+      render();
+    }
+
+    function selectStep(index) {
+      currentStep = index;
+      render();
+    }
+
+    function goNextStep() {
+      currentStep = (currentStep + 1) % 4;
+      render();
+    }
+
+    function toggleCompleteCurrent() {
+      const idx = completedSteps.indexOf(currentStep);
+      if (idx === -1) {
+        completedSteps.push(currentStep);
+      } else {
+        completedSteps.splice(idx, 1);
+      }
+      saveProgress();
+      render();
+    }
+
+    function resetProgress() {
+      completedSteps = [];
+      saveProgress();
+      render();
+    }
+
+    function updateIframeSrc() {
+      const vid = VIDEO_IDS[currentLang] || VIDEO_IDS.kk;
+      const iframe = document.getElementById("ytIframe");
+      iframe.src = `https://www.youtube.com/embed/${vid}?rel=0`;
+    }
+
+    function toggleVideo() {
+      const box = document.getElementById("videoPlayerBox");
+      const btn = document.getElementById("toggleVideoBtn");
+      const dict = CONTENT[currentLang];
+      const isOpen = box.classList.toggle("open");
+
+      if (isOpen) {
+        updateIframeSrc();
+        btn.textContent = dict.closeVideo;
+      } else {
+        document.getElementById("ytIframe").src = "";
+        btn.textContent = dict.openVideo;
+      }
+    }
+
+    function render() {
+      const dict = CONTENT[currentLang];
+      const stepData = dict.steps[currentStep];
+      const isDone = completedSteps.includes(currentStep);
+
+      document.getElementById("subtitle").textContent = dict.subtitle;
+      document.getElementById("panelTitle").textContent = stepData.title;
+      document.getElementById("panelDesc").textContent = stepData.desc;
+      document.getElementById("tasksHeading").textContent = dict.tasksHeading;
+
+      const tasksList = document.getElementById("tasksList");
+      tasksList.innerHTML = "";
+      stepData.tasks.forEach((task) => {
+        const li = document.createElement("li");
+        li.textContent = task;
+        tasksList.appendChild(li);
+      });
+
+      const isVideoOpen = document.getElementById("videoPlayerBox").classList.contains("open");
+      document.getElementById("toggleVideoBtn").textContent = isVideoOpen ? dict.closeVideo : dict.openVideo;
+
+      const completeBtn = document.getElementById("completeStepBtn");
+      completeBtn.textContent = isDone ? dict.unmarkDone : dict.markDone;
+      completeBtn.classList.toggle("btn-success", isDone);
+
+      document.getElementById("nextStepBtn").textContent = dict.nextStep;
+      document.getElementById("resetBtn").textContent = dict.resetProgress;
+
+      const nav = document.getElementById("stepsNav");
+      nav.innerHTML = "";
+      dict.steps.forEach((st, idx) => {
+        const done = completedSteps.includes(idx);
+        const btn = document.createElement("button");
+        btn.className = `step-tab ${idx === currentStep ? "active" : ""} ${done ? "completed" : ""}`;
+        btn.onclick = () => selectStep(idx);
+        btn.innerHTML = `
+          <span class="step-num">${dict.stepPrefix} ${idx + 1}</span>
+          <span class="step-title-short">${st.short}</span>
+          <span class="step-status-dot">${done ? "✓ " + dict.completedLabel : dict.notCompletedLabel}</span>
+        `;
+        nav.appendChild(btn);
+      });
+
+      const doneCount = completedSteps.length;
+      document.getElementById("progressText").textContent = dict.progressSummary(doneCount, 4);
+      document.getElementById("progressBar").style.width = `${(doneCount / 4) * 100}%`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
